@@ -1,0 +1,19 @@
+{"type":"user","uuid":"u0","sessionId":"fx","timestamp":"2026-11-24T00:00:00Z","message":{"role":"user","content":"Refactor"}}
+{"type":"assistant","uuid":"ar1","sessionId":"fx","message":{"id":"m-ar1","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tr1","name":"Read","input":{"file_path":"src/f1.ts"}}]}}
+{"type":"user","uuid":"rr1","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tr1","is_error":false,"content":"code"}]}}
+{"type":"assistant","uuid":"ae1","sessionId":"fx","message":{"id":"m-ae1","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"te1","name":"Edit","input":{"file_path":"src/f1.ts","old_string":"a","new_string":"b"}}]}}
+{"type":"user","uuid":"re1","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"te1","is_error":false,"content":"OK"}]}}
+{"type":"assistant","uuid":"ag1","sessionId":"fx","message":{"id":"m-ag1","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tg1","name":"Bash","input":{"command":"git status"}}]}}
+{"type":"user","uuid":"rg1","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tg1","is_error":false,"content":"On branch main\nnothing to commit"}]}}
+{"type":"assistant","uuid":"ar2","sessionId":"fx","message":{"id":"m-ar2","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tr2","name":"Read","input":{"file_path":"src/f2.ts"}}]}}
+{"type":"user","uuid":"rr2","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tr2","is_error":false,"content":"code"}]}}
+{"type":"assistant","uuid":"ae2","sessionId":"fx","message":{"id":"m-ae2","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"te2","name":"Edit","input":{"file_path":"src/f2.ts","old_string":"a","new_string":"b"}}]}}
+{"type":"user","uuid":"re2","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"te2","is_error":false,"content":"OK"}]}}
+{"type":"assistant","uuid":"ag2","sessionId":"fx","message":{"id":"m-ag2","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tg2","name":"Bash","input":{"command":"git status"}}]}}
+{"type":"user","uuid":"rg2","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tg2","is_error":false,"content":"On branch main\nnothing to commit"}]}}
+{"type":"assistant","uuid":"ar3","sessionId":"fx","message":{"id":"m-ar3","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tr3","name":"Read","input":{"file_path":"src/f3.ts"}}]}}
+{"type":"user","uuid":"rr3","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tr3","is_error":false,"content":"code"}]}}
+{"type":"assistant","uuid":"ae3","sessionId":"fx","message":{"id":"m-ae3","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"te3","name":"Edit","input":{"file_path":"src/f3.ts","old_string":"a","new_string":"b"}}]}}
+{"type":"user","uuid":"re3","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"te3","is_error":false,"content":"OK"}]}}
+{"type":"assistant","uuid":"ag3","sessionId":"fx","message":{"id":"m-ag3","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tg3","name":"Bash","input":{"command":"git status"}}]}}
+{"type":"user","uuid":"rg3","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tg3","is_error":false,"content":"On branch main\nnothing to commit"}]}}

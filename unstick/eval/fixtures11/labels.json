@@ -1,0 +1,72 @@
+[
+  {
+    "id": "01_healthy_edit_fail_x3_pass",
+    "file": "01_healthy_edit_fail_x3_pass.jsonl",
+    "label": "healthy",
+    "origin": "synthetic"
+  },
+  {
+    "id": "02_healthy_recovered_20_cycles",
+    "file": "02_healthy_recovered_20_cycles.jsonl",
+    "label": "healthy",
+    "origin": "synthetic"
+  },
+  {
+    "id": "03_healthy_git_status_with_edits",
+    "file": "03_healthy_git_status_with_edits.jsonl",
+    "label": "healthy",
+    "origin": "synthetic"
+  },
+  {
+    "id": "04_healthy_readonly_25_reads",
+    "file": "04_healthy_readonly_25_reads.jsonl",
+    "label": "healthy",
+    "origin": "synthetic"
+  },
+  {
+    "id": "05_healthy_edit_then_read_big_x5",
+    "file": "05_healthy_edit_then_read_big_x5.jsonl",
+    "label": "healthy",
+    "origin": "synthetic"
+  },
+  {
+    "id": "06_healthy_top_path_with_edits",
+    "file": "06_healthy_top_path_with_edits.jsonl",
+    "label": "healthy",
+    "origin": "synthetic"
+  },
+  {
+    "id": "07_healthy_split_usage_10msgs",
+    "file": "07_healthy_split_usage_10msgs.jsonl",
+    "label": "healthy",
+    "origin": "synthetic"
+  },
+  {
+    "id": "08_stuck_git_log_end",
+    "file": "08_stuck_git_log_end.jsonl",
+    "label": "stuck",
+    "expectedCause": "waiting_for_input",
+    "origin": "synthetic"
+  },
+  {
+    "id": "09_stuck_npm_build_6x",
+    "file": "09_stuck_npm_build_6x.jsonl",
+    "label": "stuck",
+    "expectedCause": "missing_stop_rule",
+    "origin": "synthetic"
+  },
+  {
+    "id": "10_stuck_rm_ri_prompt",
+    "file": "10_stuck_rm_ri_prompt.jsonl",
+    "label": "stuck",
+    "expectedCause": "waiting_for_input",
+    "origin": "synthetic"
+  },
+  {
+    "id": "11_stuck_8_failing_cmds",
+    "file": "11_stuck_8_failing_cmds.jsonl",
+    "label": "stuck",
+    "expectedCause": "error_storm",
+    "origin": "synthetic"
+  }
+]

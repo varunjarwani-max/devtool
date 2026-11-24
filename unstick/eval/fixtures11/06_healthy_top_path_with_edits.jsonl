@@ -1,0 +1,17 @@
+{"type":"user","uuid":"u0","sessionId":"fx","timestamp":"2026-11-24T00:00:00Z","message":{"role":"user","content":"Fix top module"}}
+{"type":"assistant","uuid":"ae1","sessionId":"fx","message":{"id":"m-ae1","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"te1","name":"Edit","input":{"file_path":"src/top/foo.ts","old_string":"a1","new_string":"b1"}}]}}
+{"type":"user","uuid":"re1","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"te1","is_error":false,"content":"OK"}]}}
+{"type":"assistant","uuid":"ab1","sessionId":"fx","message":{"id":"m-ab1","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tb1","name":"Bash","input":{"command":"npx tsc --noEmit"}}]}}
+{"type":"user","uuid":"rb1","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tb1","is_error":true,"content":"src/top/foo.ts(12,5): error TS2345: Argument of type number is not assignable"}]}}
+{"type":"assistant","uuid":"ae2","sessionId":"fx","message":{"id":"m-ae2","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"te2","name":"Edit","input":{"file_path":"src/top/foo.ts","old_string":"a2","new_string":"b2"}}]}}
+{"type":"user","uuid":"re2","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"te2","is_error":false,"content":"OK"}]}}
+{"type":"assistant","uuid":"ab2","sessionId":"fx","message":{"id":"m-ab2","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tb2","name":"Bash","input":{"command":"npx tsc --noEmit"}}]}}
+{"type":"user","uuid":"rb2","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tb2","is_error":true,"content":"src/top/foo.ts(12,5): error TS2345: Argument of type number is not assignable"}]}}
+{"type":"assistant","uuid":"ae3","sessionId":"fx","message":{"id":"m-ae3","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"te3","name":"Edit","input":{"file_path":"src/top/foo.ts","old_string":"a3","new_string":"b3"}}]}}
+{"type":"user","uuid":"re3","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"te3","is_error":false,"content":"OK"}]}}
+{"type":"assistant","uuid":"ab3","sessionId":"fx","message":{"id":"m-ab3","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tb3","name":"Bash","input":{"command":"npx tsc --noEmit"}}]}}
+{"type":"user","uuid":"rb3","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tb3","is_error":true,"content":"src/top/foo.ts(12,5): error TS2345: Argument of type number is not assignable"}]}}
+{"type":"assistant","uuid":"ae4","sessionId":"fx","message":{"id":"m-ae4","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"te4","name":"Edit","input":{"file_path":"src/top/foo.ts","old_string":"b3","new_string":"ok"}}]}}
+{"type":"user","uuid":"re4","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"te4","is_error":false,"content":"OK"}]}}
+{"type":"assistant","uuid":"ab4","sessionId":"fx","message":{"id":"m-ab4","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tb4","name":"Bash","input":{"command":"npx tsc --noEmit"}}]}}
+{"type":"user","uuid":"rb4","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tb4","is_error":false,"content":"0 errors"}]}}

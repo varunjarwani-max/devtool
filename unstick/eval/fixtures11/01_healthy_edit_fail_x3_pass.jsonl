@@ -1,0 +1,17 @@
+{"type":"user","uuid":"u0","sessionId":"fx","timestamp":"2026-11-24T00:00:00Z","message":{"role":"user","content":"Fix test"}}
+{"type":"assistant","uuid":"ae1","sessionId":"fx","message":{"id":"m-ae1","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"te1","name":"Edit","input":{"file_path":"src/a.ts","old_string":"v0","new_string":"v1"}}]}}
+{"type":"user","uuid":"re1","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"te1","is_error":false,"content":"Edited"}]}}
+{"type":"assistant","uuid":"at1","sessionId":"fx","message":{"id":"m-at1","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tt1","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","uuid":"rt1","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tt1","is_error":true,"content":"FAIL: Expected 42 got 0"}]}}
+{"type":"assistant","uuid":"ae2","sessionId":"fx","message":{"id":"m-ae2","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"te2","name":"Edit","input":{"file_path":"src/a.ts","old_string":"v1","new_string":"v2"}}]}}
+{"type":"user","uuid":"re2","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"te2","is_error":false,"content":"Edited"}]}}
+{"type":"assistant","uuid":"at2","sessionId":"fx","message":{"id":"m-at2","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tt2","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","uuid":"rt2","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tt2","is_error":true,"content":"FAIL: Expected 42 got 0"}]}}
+{"type":"assistant","uuid":"ae3","sessionId":"fx","message":{"id":"m-ae3","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"te3","name":"Edit","input":{"file_path":"src/a.ts","old_string":"v2","new_string":"v3"}}]}}
+{"type":"user","uuid":"re3","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"te3","is_error":false,"content":"Edited"}]}}
+{"type":"assistant","uuid":"at3","sessionId":"fx","message":{"id":"m-at3","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tt3","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","uuid":"rt3","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tt3","is_error":true,"content":"FAIL: Expected 42 got 0"}]}}
+{"type":"assistant","uuid":"ae4","sessionId":"fx","message":{"id":"m-ae4","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"te4","name":"Edit","input":{"file_path":"src/a.ts","old_string":"v3","new_string":"v4"}}]}}
+{"type":"user","uuid":"re4","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"te4","is_error":false,"content":"Edited"}]}}
+{"type":"assistant","uuid":"at4","sessionId":"fx","message":{"id":"m-at4","model":"claude-sonnet-4","content":[{"type":"tool_use","id":"tt4","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","uuid":"rt4","sessionId":"fx","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tt4","is_error":false,"content":"All tests passed"}]}}

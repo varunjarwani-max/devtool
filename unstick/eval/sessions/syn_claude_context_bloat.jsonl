@@ -1,0 +1,9 @@
+{"type":"user","uuid":"u0","sessionId":"syn-4","message":{"role":"user","content":"Understand config.ts"}}
+{"type":"assistant","uuid":"a1","sessionId":"syn-4","message":{"content":[{"type":"tool_use","id":"t1","name":"Read","input":{"file_path":"src/config.ts"}}],"usage":{"input_tokens":7000,"output_tokens":200}}}
+{"type":"user","uuid":"r1","sessionId":"syn-4","message":{"content":[{"type":"tool_result","tool_use_id":"t1","content":"export const cfg = {}; // ... 300 lines"}]}}
+{"type":"assistant","uuid":"a2","sessionId":"syn-4","message":{"content":[{"type":"tool_use","id":"t2","name":"Read","input":{"file_path":"src/config.ts"}}],"usage":{"input_tokens":8000,"output_tokens":200}}}
+{"type":"user","uuid":"r2","sessionId":"syn-4","message":{"content":[{"type":"tool_result","tool_use_id":"t2","content":"export const cfg = {}; // ... 300 lines"}]}}
+{"type":"assistant","uuid":"a3","sessionId":"syn-4","message":{"content":[{"type":"tool_use","id":"t3","name":"Read","input":{"file_path":"src/config.ts"}}],"usage":{"input_tokens":9000,"output_tokens":200}}}
+{"type":"user","uuid":"r3","sessionId":"syn-4","message":{"content":[{"type":"tool_result","tool_use_id":"t3","content":"export const cfg = {}; // ... 300 lines"}]}}
+{"type":"assistant","uuid":"a4","sessionId":"syn-4","message":{"content":[{"type":"tool_use","id":"t4","name":"Read","input":{"file_path":"src/config.ts"}}],"usage":{"input_tokens":10000,"output_tokens":200}}}
+{"type":"user","uuid":"r4","sessionId":"syn-4","message":{"content":[{"type":"tool_result","tool_use_id":"t4","content":"export const cfg = {}; // ... 300 lines"}]}}

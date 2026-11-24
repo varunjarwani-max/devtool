@@ -1,0 +1,9 @@
+{"type":"user","uuid":"u0","sessionId":"syn-6","message":{"role":"user","content":"Check 4 files"}}
+{"type":"assistant","uuid":"a1","sessionId":"syn-6","message":{"content":[{"type":"tool_use","id":"t1","name":"Task","input":{"description":"Inspect file 1"}}],"usage":{"input_tokens":3000,"output_tokens":200}}}
+{"type":"user","uuid":"r1","sessionId":"syn-6","message":{"content":[{"type":"tool_result","tool_use_id":"t1","content":"Summary 1"}]}}
+{"type":"assistant","uuid":"a2","sessionId":"syn-6","message":{"content":[{"type":"tool_use","id":"t2","name":"Task","input":{"description":"Inspect file 2"}}],"usage":{"input_tokens":3000,"output_tokens":200}}}
+{"type":"user","uuid":"r2","sessionId":"syn-6","message":{"content":[{"type":"tool_result","tool_use_id":"t2","content":"Summary 2"}]}}
+{"type":"assistant","uuid":"a3","sessionId":"syn-6","message":{"content":[{"type":"tool_use","id":"t3","name":"Task","input":{"description":"Inspect file 3"}}],"usage":{"input_tokens":3000,"output_tokens":200}}}
+{"type":"user","uuid":"r3","sessionId":"syn-6","message":{"content":[{"type":"tool_result","tool_use_id":"t3","content":"Summary 3"}]}}
+{"type":"assistant","uuid":"a4","sessionId":"syn-6","message":{"content":[{"type":"tool_use","id":"t4","name":"Task","input":{"description":"Inspect file 4"}}],"usage":{"input_tokens":3000,"output_tokens":200}}}
+{"type":"user","uuid":"r4","sessionId":"syn-6","message":{"content":[{"type":"tool_result","tool_use_id":"t4","content":"Summary 4"}]}}

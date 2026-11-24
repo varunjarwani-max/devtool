@@ -1,0 +1,14 @@
+{"timestamp":"2026-11-23T10:00:00Z","type":"session_meta","payload":{"id":"syn-3","cwd":"/tmp/py"}}
+{"timestamp":"2026-11-23T10:00:01Z","type":"event_msg","payload":{"type":"task_started","turn_id":"t1"}}
+{"timestamp":"2026-11-23T10:00:01Z","type":"response_item","payload":{"type":"function_call","call_id":"c1","name":"exec_command","arguments":"{\"cmd\":\"pytest tests/test_1.py\"}"}}
+{"timestamp":"2026-11-23T10:00:11Z","type":"response_item","payload":{"type":"function_call_output","call_id":"c1","output":"Exit code: 1\nModuleNotFoundError: No module named app"}}
+{"timestamp":"2026-11-23T10:00:02Z","type":"response_item","payload":{"type":"function_call","call_id":"c2","name":"exec_command","arguments":"{\"cmd\":\"pytest tests/test_2.py\"}"}}
+{"timestamp":"2026-11-23T10:00:12Z","type":"response_item","payload":{"type":"function_call_output","call_id":"c2","output":"Exit code: 1\nModuleNotFoundError: No module named app"}}
+{"timestamp":"2026-11-23T10:00:03Z","type":"response_item","payload":{"type":"function_call","call_id":"c3","name":"exec_command","arguments":"{\"cmd\":\"pytest tests/test_3.py\"}"}}
+{"timestamp":"2026-11-23T10:00:13Z","type":"response_item","payload":{"type":"function_call_output","call_id":"c3","output":"Exit code: 1\nModuleNotFoundError: No module named app"}}
+{"timestamp":"2026-11-23T10:00:04Z","type":"response_item","payload":{"type":"function_call","call_id":"c4","name":"exec_command","arguments":"{\"cmd\":\"pytest tests/test_4.py\"}"}}
+{"timestamp":"2026-11-23T10:00:14Z","type":"response_item","payload":{"type":"function_call_output","call_id":"c4","output":"Exit code: 1\nModuleNotFoundError: No module named app"}}
+{"timestamp":"2026-11-23T10:00:05Z","type":"response_item","payload":{"type":"function_call","call_id":"c5","name":"exec_command","arguments":"{\"cmd\":\"pytest tests/test_5.py\"}"}}
+{"timestamp":"2026-11-23T10:00:15Z","type":"response_item","payload":{"type":"function_call_output","call_id":"c5","output":"1 passed"}}
+{"timestamp":"2026-11-23T10:00:06Z","type":"response_item","payload":{"type":"function_call","call_id":"c6","name":"exec_command","arguments":"{\"cmd\":\"pytest tests/test_6.py\"}"}}
+{"timestamp":"2026-11-23T10:00:16Z","type":"response_item","payload":{"type":"function_call_output","call_id":"c6","output":"1 passed"}}

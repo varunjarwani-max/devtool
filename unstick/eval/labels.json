@@ -1,0 +1,78 @@
+[
+  {
+    "id": "syn_claude_pager_stuck",
+    "file": "sessions/syn_claude_pager_stuck.jsonl",
+    "label": "stuck",
+    "expectedCause": "waiting_for_input",
+    "origin": "synthetic",
+    "notes": "Synthetic: git log pager timeout loop"
+  },
+  {
+    "id": "syn_claude_missing_stop_rule",
+    "file": "sessions/syn_claude_missing_stop_rule.jsonl",
+    "label": "stuck",
+    "expectedCause": "missing_stop_rule",
+    "origin": "synthetic",
+    "notes": "Synthetic: repeated identical TS2304 build error"
+  },
+  {
+    "id": "syn_codex_error_storm",
+    "file": "sessions/syn_codex_error_storm.jsonl",
+    "label": "stuck",
+    "expectedCause": "error_storm",
+    "origin": "synthetic",
+    "notes": "Synthetic: Codex 4/6 failing pytest calls"
+  },
+  {
+    "id": "syn_claude_context_bloat",
+    "file": "sessions/syn_claude_context_bloat.jsonl",
+    "label": "stuck",
+    "expectedCause": "bloated_context",
+    "origin": "synthetic",
+    "notes": "Synthetic: same file read 4 times without edits"
+  },
+  {
+    "id": "syn_claude_truncated_output",
+    "file": "sessions/syn_claude_truncated_output.jsonl",
+    "label": "stuck",
+    "expectedCause": "truncated_or_unseen_output",
+    "origin": "synthetic",
+    "notes": "Synthetic: oversized outputs with repeated cat"
+  },
+  {
+    "id": "syn_claude_wasteful_subagent",
+    "file": "sessions/syn_claude_wasteful_subagent.jsonl",
+    "label": "stuck",
+    "expectedCause": "wasteful_subagent",
+    "origin": "synthetic",
+    "notes": "Synthetic: 4 subagent spawns in a row"
+  },
+  {
+    "id": "syn_healthy_claude_tdd",
+    "file": "sessions/syn_healthy_claude_tdd.jsonl",
+    "label": "healthy",
+    "origin": "synthetic",
+    "notes": "Synthetic healthy: read -> edit -> test pass"
+  },
+  {
+    "id": "syn_healthy_claude_explore",
+    "file": "sessions/syn_healthy_claude_explore.jsonl",
+    "label": "healthy",
+    "origin": "synthetic",
+    "notes": "Synthetic healthy: read 4 distinct files"
+  },
+  {
+    "id": "syn_healthy_codex_fix",
+    "file": "sessions/syn_healthy_codex_fix.jsonl",
+    "label": "healthy",
+    "origin": "synthetic",
+    "notes": "Synthetic healthy: Codex 1 error -> apply_patch -> pass"
+  },
+  {
+    "id": "syn_healthy_claude_iter",
+    "file": "sessions/syn_healthy_claude_iter.jsonl",
+    "label": "healthy",
+    "origin": "synthetic",
+    "notes": "Synthetic healthy: 3 edit-test cycles"
+  }
+]

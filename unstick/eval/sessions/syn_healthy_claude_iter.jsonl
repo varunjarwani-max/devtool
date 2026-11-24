@@ -1,0 +1,13 @@
+{"type":"user","uuid":"u0","sessionId":"syn-10","message":{"role":"user","content":"Refactor parser"}}
+{"type":"assistant","uuid":"ae1","sessionId":"syn-10","message":{"content":[{"type":"tool_use","id":"te1","name":"Edit","input":{"file_path":"src/p1.ts","old_string":"a","new_string":"b"}}]}}
+{"type":"user","uuid":"re1","sessionId":"syn-10","message":{"content":[{"type":"tool_result","tool_use_id":"te1","content":"OK"}]}}
+{"type":"assistant","uuid":"at1","sessionId":"syn-10","message":{"content":[{"type":"tool_use","id":"tt1","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","uuid":"rt1","sessionId":"syn-10","message":{"content":[{"type":"tool_result","tool_use_id":"tt1","content":"Pass"}]}}
+{"type":"assistant","uuid":"ae2","sessionId":"syn-10","message":{"content":[{"type":"tool_use","id":"te2","name":"Edit","input":{"file_path":"src/p2.ts","old_string":"a","new_string":"b"}}]}}
+{"type":"user","uuid":"re2","sessionId":"syn-10","message":{"content":[{"type":"tool_result","tool_use_id":"te2","content":"OK"}]}}
+{"type":"assistant","uuid":"at2","sessionId":"syn-10","message":{"content":[{"type":"tool_use","id":"tt2","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","uuid":"rt2","sessionId":"syn-10","message":{"content":[{"type":"tool_result","tool_use_id":"tt2","content":"Pass"}]}}
+{"type":"assistant","uuid":"ae3","sessionId":"syn-10","message":{"content":[{"type":"tool_use","id":"te3","name":"Edit","input":{"file_path":"src/p3.ts","old_string":"a","new_string":"b"}}]}}
+{"type":"user","uuid":"re3","sessionId":"syn-10","message":{"content":[{"type":"tool_result","tool_use_id":"te3","content":"OK"}]}}
+{"type":"assistant","uuid":"at3","sessionId":"syn-10","message":{"content":[{"type":"tool_use","id":"tt3","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","uuid":"rt3","sessionId":"syn-10","message":{"content":[{"type":"tool_result","tool_use_id":"tt3","content":"Pass"}]}}
