@@ -1,0 +1,61 @@
+# Step 5 proof: fresh clone of branch v0/swe-chat-eval into an empty dir (run 2026-11-24T11:35:45Z, node v24.16.0)
+$ npm install
+
+added 9 packages in 555ms
+$ npm run build
+
+> unstick@0.1.0 build
+> npm run build --workspace=packages/core && npm run build --workspace=packages/cli && npm run build --workspace=packages/vscode
+
+
+> @unstick/core@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @unstick/cli@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> unstick-vscode@0.1.0 build
+> npm run typecheck && esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=dist/extension.js
+
+
+> unstick-vscode@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+  dist/extension.js  72.7kb
+
+⚡ Done in 6ms
+exit=0
+$ npm test
+  ✔ redacts all 15 fake secret types without leaking (2.10673ms)
+✔ redactSecrets (clearly fake secrets) (3.49823ms)
+  ✔ counts usage once per message.id across split log lines (10 msgs = 201,050 tokens) (5.262963ms)
+  ✔ parses Antigravity transcript.jsonl (USER_INPUT, PLANNER_RESPONSE, GENERIC, ERROR_MESSAGE) (1.32459ms)
+  ✔ parses Codex rollout JSONL including apply_patch and exit codes (1.276026ms)
+✔ Claude & Codex Parsers (8.250747ms)
+  ✔ merges strict JSON settings.json preserving permissions/hooks without CI=true and creates backup (6.821152ms)
+  ✔ refuses to auto-edit invalid JSONC .claude/settings.json and shows manual instructions (1.389622ms)
+  ✔ refuses optional LLM tier when disabled or unconfirmed and redacts payload (1.135455ms)
+  ✔ tails incremental appends cleanly with SessionWatcher (1.542067ms)
+  ✔ records file_edit fixes as future_sessions with 0 current-session savings (1.182414ms)
+✔ Detectors, Diagnosis, Fixes & Safety (12.668918ms)
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+  ✔ runs check on a healthy fixture and reports OK (508.820417ms)
+  ✔ runs check on a stuck pager fixture and outputs diff preview without modifying files (62.721532ms)
+  ✔ runs replay on the 11 fixtures and separates Real vs Synthetic metrics (253.660862ms)
+✔ unstick CLI (827.288205ms)
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+$ package vsix
+ DONE  Packaged: /tmp/cleanclone/repo/unstick/packages/vscode/unstick-vscode-0.1.0.vsix (5 files, 20.36 KB)
+
+# .vsix unpacked into empty dir /tmp/vsixload and loaded with stubbed vscode module
+exports: [ 'activate', 'deactivate' ]
+registered commands: unstick.startWatch, unstick.stopWatch, unstick.checkFile, unstick.showSavings
+activate+deactivate OK; occurrences of require("@unstick/core") in bundle: 0
+NOT DONE: no live VS Code / Antigravity host available in this sandbox.
