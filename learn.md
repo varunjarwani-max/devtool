@@ -24,3 +24,8 @@
 - Total elapsed from first second-pass attempt: 35m35s; resumed 161-session run took 11m41s. No labels or Unstick runs/tests were performed.
 - Unverified: the interrupted earlier run did not write its report, so unique detector-hit totals for the 301 reused sessions are unavailable; counts above are masked occurrences, not unique secrets. Hex high-entropy hits are intentionally not masked.
 - No repository scripts were changed; the temporary resume runner was removed.
+
+## 2026-11-25 — Pre-label review
+- `redact2.py` scanned `/tmp/swe/stage1` (first-pass output), not raw sessions; its private-key (10), AWS-key (3), and basic-auth (2) masks are first-pass misses.
+- The current workspace no longer has `/tmp/swe/stage1` or `/tmp/swe/redacted`; per-session counts and exact hit shapes cannot be verified from remaining files.
+- The restricted labelling copy and 5-session readability check are blocked until those outputs are restored. Do not run Unstick to recreate them.
