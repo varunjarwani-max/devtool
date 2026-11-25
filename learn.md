@@ -29,3 +29,10 @@
 - `redact2.py` scanned `/tmp/swe/stage1` (first-pass output), not raw sessions; its private-key (10), AWS-key (3), and basic-auth (2) masks are first-pass misses.
 - The current workspace no longer has `/tmp/swe/stage1` or `/tmp/swe/redacted`; per-session counts and exact hit shapes cannot be verified from remaining files.
 - The restricted labelling copy and 5-session readability check are blocked until those outputs are restored. Do not run Unstick to recreate them.
+
+## 2026-11-25 — Window labelling (Unstick not run, no Unstick output read)
+- Rebuilt the lost data from `sample.json` (462 downloaded; `prepare.mjs` gave handled=90, 10,917 redactions, as before), then `labelling_copy.py` (restricted second pass, 88 s). Masked: keyword 699, IBM IAM 140, AWS 3, basic auth 2, private key 1; the last three are all false positives (base64 image data, a doc example, a UI placeholder), so no real secret was missed.
+- 436 sessions scored, 1,632 candidate windows: 1,242 rule-HEALTHY, 170 R1b-suspect (not labelled), 220 manual. Labelled a seeded 100 of the 220 (seed 20261124); 120 manual windows unlabelled (cap).
+- Result: 91 HEALTHY, 3 STUCK, 3 UNSURE, 3 DISAGREE (passes agree on 97/100, same labeller). Outputs: `eval/swe-chat/labels.json`, `spotcheck.md`.
+- Rule bug: R1b treats random Codex `Chunk ID`/wall time as "outputs differ", so 170 of 322 R1b windows (47 sessions) are not really changing, e.g. 195 empty polls of a 2 h cargo-mutants run. They need hand labels before scoring.
+- Candidates are mostly CI/subagent polling; real loops were rare (3 of 100), so expect a small STUCK set.
