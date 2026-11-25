@@ -44,3 +44,10 @@
 - UNSURE: `019e6062-df8#3` (about 5 min silent `npm run build`, then a different command) and `019e5d7f-a55#15` (47 empty mutants polls, file count 105 to 131, then Ctrl-C and `kill`).
 - Convention kept from earlier: empty polls that end in completion are HEALTHY; literal rule-1 repeats on a legitimately long job are not STUCK. A detector that alerts on these is a false alarm.
 - Caveat: one labeller, n=40; 0/40 STUCK only bounds the 170 at about 7% (rule of three), so score them as HEALTHY with that uncertainty, not as proven.
+
+## 2026-11-25 — Spot-check package
+- Rebuilt redacted copies for all 25 listed sessions: `prepare.mjs` handled 11 Claude and 14 Codex sessions (2,376 changed JSON string values); `labelling_copy.py` reported 37 IBM IAM, 101 keyword, and 1 AWS-key mask.
+- Trimmed to each review window plus 10 lines on both sides; saved 25 original-line offsets and copied `spotcheck.md`. JSONL bytes: 273,102,080 before, 11,177,168 after; all 25 ranges and JSON records validated.
+- `redact2.py` first reported 33,438 Base64-entropy and 9,663 Hex-entropy detections; high-entropy candidates were masked as `[REDACTED]` (benign identifiers may be among these). Final scan: 25 sessions, zero hits.
+- Created `spotcheck-sessions.zip`; `unzip -t` passed (25 JSONL, 25 offsets, index). No labels or scripts changed; Unstick was not run.
+- Unverified: semantic label correctness was not re-reviewed; no Unstick tests were run.
