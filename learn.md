@@ -51,3 +51,11 @@
 - `redact2.py` first reported 33,438 Base64-entropy and 9,663 Hex-entropy detections; high-entropy candidates were masked as `[REDACTED]` (benign identifiers may be among these). Final scan: 25 sessions, zero hits.
 - Created `spotcheck-sessions.zip`; `unzip -t` passed (25 JSONL, 25 offsets, index). No labels or scripts changed; Unstick was not run.
 - Unverified: semantic label correctness was not re-reviewed; no Unstick tests were run.
+
+## 2026-11-25 — Read-only tool-call integrity audit
+- No raw, stage1, labelling, or redacted temp directories were present; historical per-stage counts cannot be recovered without rerunning preparation (not done).
+- Current spotcheck files: Codex marker=26,268, function_call=0, exec_command=0; Claude marker=7,177, function_call=0, exec_command=0, Bash=9.
+- `prepare.mjs`, `redact2.py`, and `labelling_copy.py` do not emit the literal `[[REDACTED]]`; source data is the only evidenced origin. The scripts do emit other redaction forms.
+- Labels were made from `/tmp/swe/labelling` (prior run note); labelling_copy explicitly excludes Base64/Hex entropy masks. Prior spotcheck note says redaction2 masked Base64/Hex before spotcheck packaging.
+- Replay resolves `entry.file` relative to the labels JSON directory; current `labels.json` references sibling session files, which are absent, while copies are under `spotcheck-sessions/`.
+- Minimal repair (not applied): source replay files from the labelling copy and exclude entropy masking on structural/tool-call fields; point replay entries at those intact files. No labels, scripts, or Unstick runs changed in this audit.
