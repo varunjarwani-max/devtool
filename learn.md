@@ -36,3 +36,11 @@
 - Result: 91 HEALTHY, 3 STUCK, 3 UNSURE, 3 DISAGREE (passes agree on 97/100, same labeller). Outputs: `eval/swe-chat/labels.json`, `spotcheck.md`.
 - Rule bug: R1b treats random Codex `Chunk ID`/wall time as "outputs differ", so 170 of 322 R1b windows (47 sessions) are not really changing, e.g. 195 empty polls of a 2 h cargo-mutants run. They need hand labels before scoring.
 - Candidates are mostly CI/subagent polling; real loops were rare (3 of 100), so expect a small STUCK set.
+
+## 2026-11-25 — Hand labels for R1b-suspect windows (Unstick not run, no Unstick output read)
+- Sampled 40 of the 170 `r1b_rule_suspect_not_labelled` windows (`random.Random(20261124)` shuffle of sorted ids; 26 sessions). Read redacted sessions with Chunk ID, wall time, and timestamps stripped before judging "outputs change". Labels and quoted evidence: `unstick/eval/swe-chat/r1b_labels.json`.
+- Result: **0 STUCK, 2 UNSURE, 38 HEALTHY.** The R1b rule's HEALTHY call was right for 38/40.
+- Most windows are CI or cargo-mutants polling that finishes (e.g. 58 empty polls, then `124 mutants tested in 61m`), plus `git status` repeats between other work.
+- UNSURE: `019e6062-df8#3` (about 5 min silent `npm run build`, then a different command) and `019e5d7f-a55#15` (47 empty mutants polls, file count 105 to 131, then Ctrl-C and `kill`).
+- Convention kept from earlier: empty polls that end in completion are HEALTHY; literal rule-1 repeats on a legitimately long job are not STUCK. A detector that alerts on these is a false alarm.
+- Caveat: one labeller, n=40; 0/40 STUCK only bounds the 170 at about 7% (rule of three), so score them as HEALTHY with that uncertainty, not as proven.

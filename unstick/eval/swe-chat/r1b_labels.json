@@ -1,0 +1,330 @@
+{
+ "note": "Hand labels for a seeded random 40 of the 170 r1b_rule_suspect_not_labelled windows. Seed 20261124 (random.Random(seed).shuffle over sorted ids, first 40). Chunk IDs, wall times, and timestamps stripped before judging whether outputs change. Rubric: RUBRIC.md. Single labeller. No Unstick output was run or read.",
+ "counts": {
+  "HEALTHY": 38,
+  "UNSURE": 2
+ },
+ "sessions": 26,
+ "windows": [
+  {
+   "id": "01a02ccc-cca#1",
+   "session_id": "01a02ccc-cca8-7c03-9fae-23b4a21b6c95",
+   "start_line": 353,
+   "end_line": 428,
+   "label": "HEALTHY",
+   "evidence": "13 empty `write_stdin {chars:\"\",yield_time_ms:30000}` polls of session 78153, then `{\"exit_code\":0,\"output\":\"...ComponentStatus/StdOut/succeeded...\"}`; agent moves on to `az vm run-command invoke`."
+  },
+  {
+   "id": "019e5ead-b03#0",
+   "session_id": "019e5ead-b03d-7432-b0cb-bb783dd16a23",
+   "start_line": 421,
+   "end_line": 461,
+   "label": "HEALTHY",
+   "evidence": "`playwright_cli.sh screenshot` x3 differ only by timestamp in the file name; interleaved with `click e39` and `view_image` of each screenshot (UI inspection)."
+  },
+  {
+   "id": "019e42b3-f79#0",
+   "session_id": "019e42b3-f796-7213-b0c6-7e5b802d0c67",
+   "start_line": 184,
+   "end_line": 230,
+   "label": "HEALTHY",
+   "evidence": "`git diff --stat` x3 with `git diff`, `git status --short`, `go test ... -run ... -v` between; next call is `git add ...` (review then commit)."
+  },
+  {
+   "id": "019ef5f3-347#17",
+   "session_id": "019ef5f3-3472-7f70-82f7-6f0ce46691f4",
+   "start_line": 11894,
+   "end_line": 11958,
+   "label": "HEALTHY",
+   "evidence": "`gh pr view 1511 --json ...statusCheckRollup...` x3 with `sleep 30` between; bounded status poll (<10), then moves to `rg --files ...github/skills`."
+  },
+  {
+   "id": "019e4669-f07#26",
+   "session_id": "019e4669-f077-7c51-98ac-4866b3621995",
+   "start_line": 3070,
+   "end_line": 3109,
+   "label": "HEALTHY",
+   "evidence": "12 `write_stdin` polls of a cargo-mutants run; outputs show `TIMEOUT crates/ars-components/src/utility/download_trigger.rs:902:15 ...` then `209 mutants tested in 19m: 187 caught, 17 unviable, 5 timeouts`."
+  },
+  {
+   "id": "019ed0de-480#2",
+   "session_id": "019ed0de-4809-7d81-a570-c9c88fbddb60",
+   "start_line": 651,
+   "end_line": 729,
+   "label": "HEALTHY",
+   "evidence": "`gh api repos/fogodev/ars-ui/pulls/729/reviews` x4, each empty, with `gh pr checks 729`, `sleep 60`, and a reactions query between; waiting on a reviewer, 4 polls only."
+  },
+  {
+   "id": "019e6628-27c#9",
+   "session_id": "019e6628-27cf-7320-9310-9b6afc4bae27",
+   "start_line": 6883,
+   "end_line": 6939,
+   "label": "HEALTHY",
+   "evidence": "`git status --short --branch` x4 between `go test ./cmd/migrate-v2-checkpoints/...`, `go vet`, `golangci-lint run`; verification sequence, no retry of a failing call."
+  },
+  {
+   "id": "019f5ce9-e6b#7",
+   "session_id": "019f5ce9-e6bd-7e92-87b0-d3109e55f606",
+   "start_line": 516,
+   "end_line": 551,
+   "label": "HEALTHY",
+   "evidence": "11 `write_stdin` polls of a cargo build; outputs `Compiling mise-interactive-config v2026.1.12` then `Finished \\`dev\\` profile ... in 29.25s`."
+  },
+  {
+   "id": "019e5229-2db#4",
+   "session_id": "019e5229-2db4-7b62-8521-c46400397c91",
+   "start_line": 1905,
+   "end_line": 1945,
+   "label": "HEALTHY",
+   "evidence": "`git status --short` x3 with `git log -1`, `git rev-parse`, two `rg -n` symbol searches between; investigation, then reads source files."
+  },
+  {
+   "id": "019dacfd-b94#18",
+   "session_id": "019dacfd-b948-7400-bfdf-9ec1d17d5b7d",
+   "start_line": 2937,
+   "end_line": 3154,
+   "label": "HEALTHY",
+   "evidence": "33 polls of `gh pr checks --watch`: `Analyze (javascript-typescript) pending 0` changes to pass across polls, plus `gh run view` job checks; next `gh pr merge 323`."
+  },
+  {
+   "id": "019e5a74-3fc#4",
+   "session_id": "019e5a74-3fc0-77c0-b631-82e44d1ee65b",
+   "start_line": 1056,
+   "end_line": 1249,
+   "label": "HEALTHY",
+   "evidence": "58 `write_stdin` polls of a cargo-mutants run, 56 empty (about 61 min), final `124 mutants tested in 61m: 79 caught, 45 unviable`, exit 0. Literal rule 1 repeat, but a long job that completes."
+  },
+  {
+   "id": "019ed5fe-ec4#7",
+   "session_id": "019ed5fe-ec49-7a72-89fd-f38e323f5448",
+   "start_line": 6213,
+   "end_line": 6269,
+   "label": "HEALTHY",
+   "evidence": "`git diff --cached --name-only` x3 with `rg -n \"hooks git prepare-commit-msg\"` and `sed -n` reads between; reading code, then opens SKILL.md files."
+  },
+  {
+   "id": "019e6062-df8#3",
+   "session_id": "019e6062-df80-7fa1-afc5-ab77f14548b1",
+   "start_line": 4955,
+   "end_line": 5003,
+   "label": "UNSURE",
+   "evidence": "11 empty polls of `npm run build` (session 40886) over about 5 min (16:25:23 to 16:30), backing off 1s to 60s, with `ps -ef | rg 'unittest'` and `tail -n 40 logs/local_client.log` between; then starts `timeout 180s poetry run python -m unittest ...`. Evidence does not show whether the build hung or was just slow."
+  },
+  {
+   "id": "019e6252-572#8",
+   "session_id": "019e6252-572e-7c62-a9ae-4b7341b06e3b",
+   "start_line": 1256,
+   "end_line": 1324,
+   "label": "HEALTHY",
+   "evidence": "21 polls of a cargo-mutants run; `MISSED crates/ars-components/src/input/range_slider/mod.rs:1513:14: replace > with >= in normalize_values` shows progress; then `cat mutants.out/missed.txt`."
+  },
+  {
+   "id": "019e5d88-bad#43",
+   "session_id": "019e5d88-bad0-7b91-8c61-de1cafabe9ce",
+   "start_line": 5191,
+   "end_line": 5272,
+   "label": "HEALTHY",
+   "evidence": "27 one-second empty polls of `gh pr checks --watch`, then `Adapter Parity pass 48s ... Adapter Tests pass 4m35s`, exit 0."
+  },
+  {
+   "id": "019e4d52-5c5#13",
+   "session_id": "019e4d52-5c59-7253-a1b2-98c2eb5a7612",
+   "start_line": 4340,
+   "end_line": 4474,
+   "label": "HEALTHY",
+   "evidence": "`gh api .../issues/669/reactions` x6 with `sleep 120 && echo poll` and graphql review-thread queries (34 other calls); the last result changes from `chatgpt-codex-connector[bot]:eyes` to empty."
+  },
+  {
+   "id": "019e5d88-bad#32",
+   "session_id": "019e5d88-bad0-7b91-8c61-de1cafabe9ce",
+   "start_line": 4076,
+   "end_line": 4161,
+   "label": "HEALTHY",
+   "evidence": "28 one-second polls of `gh pr checks --watch`; final output `Unit Tests pending 0 ... Clippy pass 4m52s`, exit 0, then source reads."
+  },
+  {
+   "id": "019e6252-572#5",
+   "session_id": "019e6252-572e-7c62-a9ae-4b7341b06e3b",
+   "start_line": 989,
+   "end_line": 1097,
+   "label": "HEALTHY",
+   "evidence": "32 polls of a cargo-mutants run, 14 distinct outputs, e.g. `MISSED ...range_slider/mod.rs:667:42: replace |= with &=`; then `nl -ba ...range_slider/mod.rs` to fix them."
+  },
+  {
+   "id": "01a02224-b6d#4",
+   "session_id": "01a02224-b6de-7372-8d9a-3734946e50a4",
+   "start_line": 943,
+   "end_line": 1037,
+   "label": "HEALTHY",
+   "evidence": "15 `write_stdin` polls of `gh pr checks --watch` (30 s each); the check table changes (`Analyze (javascript-typescript) pass 53s` ...) and `gh run view ... Integration E2E Smoke` is queried between."
+  },
+  {
+   "id": "019e9884-fb4#0",
+   "session_id": "019e9884-fb42-7040-8ef8-a1b6b61f1dd1",
+   "start_line": 362,
+   "end_line": 428,
+   "label": "HEALTHY",
+   "evidence": "`git status --short` x3 with browser tests (`Test island prompts`), `npm run build`, `git diff --check` between; next calls are `apply_patch` edits."
+  },
+  {
+   "id": "019f05ad-eea#1",
+   "session_id": "019f05ad-eea0-7202-a508-ec34d069a2d2",
+   "start_line": 2499,
+   "end_line": 2541,
+   "label": "HEALTHY",
+   "evidence": "`git status --short --branch` x3 with `gofmt`, `go test`, `go build`, `golangci-lint`; branch state changes from `[ahead 6]` to `[ahead 62]`; next `git add`."
+  },
+  {
+   "id": "01a02ccc-cca#8",
+   "session_id": "01a02ccc-cca8-7c03-9fae-23b4a21b6c95",
+   "start_line": 1354,
+   "end_line": 1479,
+   "label": "HEALTHY",
+   "evidence": "19 `write_stdin` polls of `gh run watch` with 18 distinct outputs, plus `gh run list` and `gh api .../jobs` calls; CI is progressing (`test (windows-latest) failure`)."
+  },
+  {
+   "id": "019e4669-f07#3",
+   "session_id": "019e4669-f077-7c51-98ac-4866b3621995",
+   "start_line": 650,
+   "end_line": 737,
+   "label": "HEALTHY",
+   "evidence": "26 polls of a cargo-mutants run; `TIMEOUT crates/ars-components/src/overlay/hover_card.rs:336:5 ...` appears, then agent reads `mutants.out/diff/...hover_card.rs_line_336_col_5.diff`."
+  },
+  {
+   "id": "019e5cc3-130#5",
+   "session_id": "019e5cc3-1303-7290-94e3-3e939c77d1e8",
+   "start_line": 598,
+   "end_line": 632,
+   "label": "HEALTHY",
+   "evidence": "11 polls of a cargo test build: `Compiling ars-derive v0.1.0 ...` then `Finished \\`test\\` profile ... in 1m 27s Running unittests`."
+  },
+  {
+   "id": "019ef09e-162#7",
+   "session_id": "019ef09e-1621-7183-8205-646a383a2faf",
+   "start_line": 5915,
+   "end_line": 5941,
+   "label": "HEALTHY",
+   "evidence": "`sleep 30` x3 between `gh api .../check-runs`; output changes from `\"conclusion\":null` to `\"conclusion\":\"success\"`, then agent checks the PR."
+  },
+  {
+   "id": "019e5d7f-a55#15",
+   "session_id": "019e5d7f-a558-7063-8337-1cefa62f884e",
+   "start_line": 2084,
+   "end_line": 2295,
+   "label": "UNSURE",
+   "evidence": "48 `write_stdin` polls of cargo-mutants (30 s each, 47 empty, about 25 min) with `ps`, `pgrep`, and `find mutants.out ... | wc -l` between (105 then 131 files, so some progress); then `write_stdin {chars:\"\\u0003\"}` and `kill 59480 61718 61724`. Progress counter versus the agent aborting does not settle it."
+  },
+  {
+   "id": "019e61e6-d93#8",
+   "session_id": "019e61e6-d933-75e1-bda2-8f4289cbfed9",
+   "start_line": 1271,
+   "end_line": 1429,
+   "label": "HEALTHY",
+   "evidence": "48 polls of cargo-mutants, 46 empty; other sessions are polled in between and the run ends `149 mutants tested in 29m: 130 caught, 19 unviable`."
+  },
+  {
+   "id": "019e6628-27c#14",
+   "session_id": "019e6628-27cf-7320-9310-9b6afc4bae27",
+   "start_line": 7880,
+   "end_line": 7941,
+   "label": "HEALTHY",
+   "evidence": "`git status --short --branch` x3 with `rg -n \"CommitTime|AuthorName...\"` and `sed -n` reads; branch moves `[ahead 17]` to `[ahead 18]`."
+  },
+  {
+   "id": "01a06465-c2d#2",
+   "session_id": "01a06465-c2da-73f2-a18c-e3568bc720c2",
+   "start_line": 953,
+   "end_line": 1064,
+   "label": "HEALTHY",
+   "evidence": "20 `write_stdin` polls of `mise run check`; output progresses `[lint:go] 0 issues.` then `[test:ci] ok ...cmd/entire/cli 116.124s`."
+  },
+  {
+   "id": "019e5d88-bad#10",
+   "session_id": "019e5d88-bad0-7b91-8c61-de1cafabe9ce",
+   "start_line": 1381,
+   "end_line": 1448,
+   "label": "HEALTHY",
+   "evidence": "23 polls of cargo-mutants; ends `61 mutants tested in 15m: 51 caught, 10 unviable`, then `cargo fmt --all --check`."
+  },
+  {
+   "id": "019e42b3-f79#4",
+   "session_id": "019e42b3-f796-7213-b0c6-7e5b802d0c67",
+   "start_line": 727,
+   "end_line": 777,
+   "label": "HEALTHY",
+   "evidence": "`git status --short` x3 with `go build ./...` and `go vet ./...` between; next call is `git add ... && git commit -m ...`."
+  },
+  {
+   "id": "019e4d49-6c4#10",
+   "session_id": "019e4d49-6c4a-7600-b3c6-d93d79a80092",
+   "start_line": 1009,
+   "end_line": 1241,
+   "label": "HEALTHY",
+   "evidence": "12 `sleep 120; gh api .../issues/667/reactions; graphql unresolved threads` polls, 12 distinct outputs, with `write_stdin` waits across sessions; waiting on a review bot."
+  },
+  {
+   "id": "019e5d88-bad#35",
+   "session_id": "019e5d88-bad0-7b91-8c61-de1cafabe9ce",
+   "start_line": 4453,
+   "end_line": 4538,
+   "label": "HEALTHY",
+   "evidence": "28 one-second polls of `gh pr checks --watch`; final `Unit Tests pending 0 ... Clippy pass 1m49s`, exit 0; next `sleep 300; gh pr checks 682`."
+  },
+  {
+   "id": "019e4669-f07#7",
+   "session_id": "019e4669-f077-7c51-98ac-4866b3621995",
+   "start_line": 1225,
+   "end_line": 1320,
+   "label": "HEALTHY",
+   "evidence": "27 polls of cargo-mutants with 14 distinct outputs, e.g. `MISSED ...download_trigger.rs:394:49: replace || with && in classify_href`; then `cat mutants.out/mutants.out/missed.txt`."
+  },
+  {
+   "id": "019ef09e-162#16",
+   "session_id": "019ef09e-1621-7183-8205-646a383a2faf",
+   "start_line": 10264,
+   "end_line": 10305,
+   "label": "HEALTHY",
+   "evidence": "`entire trail finding list 1504 --json --status open` x3 returning `\"findings\": []`, spaced by `go run probe_trail_1504.go`, `sleep 20`, `gh pr view 2516`; bounded wait on an async backend, then moves to review SKILL.md files."
+  },
+  {
+   "id": "019e4d52-5c5#73",
+   "session_id": "019e4d52-5c59-7253-a1b2-98c2eb5a7612",
+   "start_line": 9796,
+   "end_line": 9883,
+   "label": "HEALTHY",
+   "evidence": "19 polls of a 60 s check loop, 19 distinct outputs: `Adapter Parity pending` becomes `Adapter Parity pass`; `gh pr checks 669 --watch=false` inside."
+  },
+  {
+   "id": "019e4d52-5c5#66",
+   "session_id": "019e4d52-5c59-7253-a1b2-98c2eb5a7612",
+   "start_line": 9241,
+   "end_line": 9314,
+   "label": "HEALTHY",
+   "evidence": "11 polls of a 60 s loop: `reactions=[chatgpt-codex-connector[bot]:eyes] unresolved_codex_threads=0` repeats about 10 times, then `reactions=[] unresolved_codex_threads=2 VERDICT=needs_action`; `gh pr checks 669` also changes. Waiting on a review that arrived."
+  },
+  {
+   "id": "019e6628-27c#13",
+   "session_id": "019e6628-27cf-7320-9310-9b6afc4bae27",
+   "start_line": 7838,
+   "end_line": 7868,
+   "label": "HEALTHY",
+   "evidence": "`git status --short --branch` x3 with `git diff --stat`, `git diff -- ...`, `rg -n \"V2GitStore\\{\"`; next call is `git add ...`."
+  },
+  {
+   "id": "01a0259a-31a#25",
+   "session_id": "01a0259a-31a2-78e0-9e26-29763d0c4fa3",
+   "start_line": 4341,
+   "end_line": 4389,
+   "label": "HEALTHY",
+   "evidence": "10 polls of `mise run test:ci`: `[test:ci] ok ...internal/cli 61.260s` then `{\"exit_code\":0,...internal/sem 349.369s}`; agent also sends Ctrl-C to an unrelated session."
+  },
+  {
+   "id": "019e5d88-bad#31",
+   "session_id": "019e5d88-bad0-7b91-8c61-de1cafabe9ce",
+   "start_line": 4004,
+   "end_line": 4067,
+   "label": "HEALTHY",
+   "evidence": "21 one-second polls of `gh pr checks --watch`; final `Unit Tests pending 0 ... Clippy pass 4m52s`, exit 0; next `sleep 240; gh pr checks 682`."
+  }
+ ]
+}
