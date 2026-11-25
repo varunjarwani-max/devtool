@@ -244,6 +244,41 @@ describe('Detectors, Diagnosis, Fixes & Safety', () => {
     );
   });
 
+  it('uses the Hugging Face token and router for confirmed optional diagnoses', async () => {
+    const previousToken = process.env.HUGGINGFACE_ACCESS_TOKEN;
+    const previousModel = process.env.HUGGINGFACE_MODEL;
+    const previousFetch = globalThis.fetch;
+    process.env.HUGGINGFACE_ACCESS_TOKEN = 'hf_test_token';
+    process.env.HUGGINGFACE_MODEL = 'test/model:fastest';
+    let requestUrl = '';
+    let requestAuthorization = '';
+    let requestModel = '';
+    globalThis.fetch = async (input, init) => {
+      requestUrl = String(input);
+      requestAuthorization = new Headers(init?.headers).get('authorization') ?? '';
+      const body = JSON.parse(String(init?.body)) as { model: string };
+      requestModel = body.model;
+      return Response.json({ choices: [{ message: { content: 'Diagnosis' } }] });
+    };
+
+    try {
+      const config = { ...DEFAULT_LLM_CONFIG, enabled: true };
+      const payload = prepareLlmDiagnosisPayload([], [], config);
+      assert.equal(config.provider, 'huggingface');
+      assert.equal(payload.model, 'test/model:fastest');
+      assert.equal(await runOptionalLlmDiagnosis(payload, config, true), 'Diagnosis');
+      assert.equal(requestUrl, 'https://router.huggingface.co/v1/chat/completions');
+      assert.equal(requestAuthorization, 'Bearer hf_test_token');
+      assert.equal(requestModel, 'test/model:fastest');
+    } finally {
+      globalThis.fetch = previousFetch;
+      if (previousToken === undefined) delete process.env.HUGGINGFACE_ACCESS_TOKEN;
+      else process.env.HUGGINGFACE_ACCESS_TOKEN = previousToken;
+      if (previousModel === undefined) delete process.env.HUGGINGFACE_MODEL;
+      else process.env.HUGGINGFACE_MODEL = previousModel;
+    }
+  });
+
   it('tails incremental appends cleanly with SessionWatcher', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unstick-watch-'));
     try {

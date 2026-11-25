@@ -54,4 +54,4 @@ node packages/cli/dist/src/index.js savings
 ## License
 
 MIT, see `LICENSE`. The evaluation in `eval/swe-chat/` uses the SALT-NLP/SWE-chat dataset (ODC-BY 1.0). Credit: SALT-NLP, "SWE-chat", https://huggingface.co/datasets/SALT-NLP/SWE-chat.
-- **Optional LLM tier**: Implemented with explicit confirmation and secret redaction, OFF by default, and not tested against live Anthropic/OpenAI endpoints.
+- **Optional LLM tier**: Defaults to Hugging Face Inference Providers using `HUGGINGFACE_ACCESS_TOKEN` and the OpenAI-compatible router; set `HUGGINGFACE_MODEL` to override the default. It is OFF by default, requires confirmation after showing a redacted excerpt, and sends requests directly to Hugging Face (not Vercel AI Gateway). Usage may incur Hugging Face or its selected inference provider's charges. Anthropic and OpenAI direct API options remain available.
