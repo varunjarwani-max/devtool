@@ -59,3 +59,9 @@
 - Labels were made from `/tmp/swe/labelling` (prior run note); labelling_copy explicitly excludes Base64/Hex entropy masks. Prior spotcheck note says redaction2 masked Base64/Hex before spotcheck packaging.
 - Replay resolves `entry.file` relative to the labels JSON directory; current `labels.json` references sibling session files, which are absent, while copies are under `spotcheck-sessions/`.
 - Minimal repair (not applied): source replay files from the labelling copy and exclude entropy masking on structural/tool-call fields; point replay entries at those intact files. No labels, scripts, or Unstick runs changed in this audit.
+
+## 2026-11-25 — Shipped-threshold replay attempt
+- Ran `node packages/cli/dist/src/index.js replay eval/swe-chat/labels.json` with shipped defaults; exited 1: `TypeError: entries is not iterable` at `runReplayHarness`.
+- The frozen `labels.json` is a window-label object, while the replay harness expects an array; no conversion or workaround was applied.
+- 100 labelled windows span 57 sessions; only 22 corresponding files are present in `spotcheck-sessions/` (35 missing). No detections or metrics were produced; no detector thresholds changed.
+- Raw stdout/stderr and exit code: `eval/swe-chat/unstick-shipped-replay-2026-11-25.txt`.
