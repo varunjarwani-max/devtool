@@ -1,0 +1,28 @@
+{
+  "name": "unstick",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first coding-agent session watcher, loop/waste detector, cause-specific diagnoser, and approval-gated fixer.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/cli",
+    "packages/vscode"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=packages/core && npm run build --workspace=packages/cli && npm run build --workspace=packages/vscode",
+    "test": "npm run test --workspace=packages/core && npm run test --workspace=packages/cli",
+    "replay": "node packages/cli/dist/src/index.js replay eval/fixtures11/labels.json"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.6.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/varunjarwani-max/devtool.git"
+  }
+}

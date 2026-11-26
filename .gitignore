@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.vsix
+*.tsbuildinfo
+eval/**/stage*
+eval/swe-chat/raw/
+eval/swe-chat/redacted/
+eval/swe-chat/labelling-copy/
+.env*.local

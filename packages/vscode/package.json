@@ -1,0 +1,70 @@
+{
+  "name": "unstick-vscode",
+  "displayName": "Unstick — Coding Agent Loop & Waste Doctor",
+  "description": "Local-first watcher for Claude Code & Codex session logs with cause-specific diagnosis and approval-gated fixes.",
+  "version": "0.1.0",
+  "publisher": "unstick",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "unstick.startWatch",
+        "title": "Unstick: Start Watching Agent Logs"
+      },
+      {
+        "command": "unstick.stopWatch",
+        "title": "Unstick: Stop Watching Agent Logs"
+      },
+      {
+        "command": "unstick.checkFile",
+        "title": "Unstick: Check Session JSONL File..."
+      },
+      {
+        "command": "unstick.showSavings",
+        "title": "Unstick: Show Token Savings Summary"
+      }
+    ],
+    "configuration": {
+      "title": "Unstick",
+      "properties": {
+        "unstick.minConfidence": {
+          "type": "number",
+          "default": 0.72,
+          "description": "Minimum confidence threshold (0-1) before alerting."
+        },
+        "unstick.pollIntervalMs": {
+          "type": "number",
+          "default": 1500,
+          "description": "Incremental log polling interval in milliseconds."
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.2",
+    "@unstick/core": "0.1.0"
+  },
+  "scripts": {
+    "build": "npm run typecheck && esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=dist/extension.js",
+    "package": "npm run build && npx --yes @vscode/vsce@3 package --no-dependencies --allow-missing-repository --skip-license",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/varunjarwani-max/devtool.git",
+    "directory": "packages/vscode"
+  }
+}

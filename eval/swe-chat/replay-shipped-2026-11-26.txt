@@ -1,0 +1,153 @@
+
+=== Unstick Replay Evaluation ===
+  Real     : 47 sessions (3 stuck, 44 healthy) | Catch=0.0% (0/3) | FP=0.0% (0/44) | CauseAcc=0.0%
+  Synthetic: 0 sessions
+  Combined : 47 sessions (3 stuck, 44 healthy) | Catch=0.0% (0/3) | FP=0.0% (0/44) | CauseAcc=0.0%
+
+Per-session breakdown:
+  [TN] 019e4d52-5c5#28 (real) | label=healthy predicted=healthy
+  [TN] 019e4d52-5c5#30 (real) | label=healthy predicted=healthy
+  [TN] 019e4d52-5c5#53 (real) | label=healthy predicted=healthy
+  [TN] 019e5cc3-130#10 (real) | label=healthy predicted=healthy
+  [FN] 019e62d1-25a#4 (real) | label=stuck predicted=healthy
+  [TN] 019e6628-27c#4 (real) | label=healthy predicted=healthy
+  [TN] 019ef09e-162#0 (real) | label=healthy predicted=healthy
+  [TN] 019ef09e-162#1 (real) | label=healthy predicted=healthy
+  [TN] 019ef09e-162#19 (real) | label=healthy predicted=healthy
+  [TN] 019ef09e-162#9 (real) | label=healthy predicted=healthy
+  [TN] 019f5ce9-e6b#14 (real) | label=healthy predicted=healthy
+  [TN] 019f5ce9-e6b#20 (real) | label=healthy predicted=healthy
+  [TN] 019f9f44-d3c#1 (real) | label=healthy predicted=healthy
+  [TN] 019f9f44-d3c#139 (real) | label=healthy predicted=healthy
+  [TN] 019f9f44-d3c#14 (real) | label=healthy predicted=healthy
+  [TN] 019f9f44-d3c#141 (real) | label=healthy predicted=healthy
+  [TN] 019f9f44-d3c#153 (real) | label=healthy predicted=healthy
+  [TN] 019f9f44-d3c#20 (real) | label=healthy predicted=healthy
+  [TN] 019f9f44-d3c#28 (real) | label=healthy predicted=healthy
+  [TN] 019f9f44-d3c#98 (real) | label=healthy predicted=healthy
+  [TN] 019fce20-291#12 (real) | label=healthy predicted=healthy
+  [TN] 019fce20-291#18 (real) | label=healthy predicted=healthy
+  [TN] 019fce20-291#20 (real) | label=healthy predicted=healthy
+  [TN] 019fce20-291#21 (real) | label=healthy predicted=healthy
+  [TN] 019fce20-291#22 (real) | label=healthy predicted=healthy
+  [TN] 01a0259a-31a#126 (real) | label=healthy predicted=healthy
+  [TN] 01a0259a-31a#13 (real) | label=healthy predicted=healthy
+  [TN] 01a0259a-31a#15 (real) | label=healthy predicted=healthy
+  [TN] 01a0259a-31a#3 (real) | label=healthy predicted=healthy
+  [TN] 01a0259a-31a#31 (real) | label=healthy predicted=healthy
+  [TN] 01a0259a-31a#34 (real) | label=healthy predicted=healthy
+  [TN] 01a0259a-31a#43 (real) | label=healthy predicted=healthy
+  [TN] 01a0259a-31a#75 (real) | label=healthy predicted=healthy
+  [TN] 01a0259a-31a#86 (real) | label=healthy predicted=healthy
+  [TN] 01a0259a-31a#90 (real) | label=healthy predicted=healthy
+  [TN] 01a0259a-31a#96 (real) | label=healthy predicted=healthy
+  [FN] 01bdfe47-aa1#0 (real) | label=stuck predicted=healthy
+  [TN] 4a68979d-e1c#0 (real) | label=healthy predicted=healthy
+  [TN] 505192f5-203#1 (real) | label=healthy predicted=healthy
+  [FN] 64ad5f4e-78c#0 (real) | label=stuck predicted=healthy
+  [TN] 6cfc6d2b-e6a#2 (real) | label=healthy predicted=healthy
+  [TN] 71356d24-29a#1 (real) | label=healthy predicted=healthy
+  [TN] 71356d24-29a#3 (real) | label=healthy predicted=healthy
+  [TN] 8267f28c-a64#1 (real) | label=healthy predicted=healthy
+  [TN] 8ae64815-e64#0 (real) | label=healthy predicted=healthy
+  [TN] 8ae64815-e64#3 (real) | label=healthy predicted=healthy
+  [TN] d5598bd2-ce8#0 (real) | label=healthy predicted=healthy
+
+Missing session files (not scored): 47
+  [MISSING] 019d95b7-af7#8 -> 019d95b7-af73-7250-8d05-633a11cbb25b.jsonl
+  [MISSING] 019da497-acb#0 -> 019da497-acb6-7fd1-8fc2-57ab1f0dd4ec.jsonl
+  [MISSING] 019da737-798#0 -> 019da737-7985-7840-bbb2-88596bd39758.jsonl
+  [MISSING] 019daf22-577#1 -> 019daf22-5775-7521-9899-91c5ec5328a8.jsonl
+  [MISSING] 019e4884-1bf#2 -> 019e4884-1bf7-7fc3-9a5b-174a8aee0de8.jsonl
+  [MISSING] 019e6062-df8#0 -> 019e6062-df80-7fa1-afc5-ab77f14548b1.jsonl
+  [MISSING] 019e61e6-d93#24 -> 019e61e6-d933-75e1-bda2-8f4289cbfed9.jsonl
+  [MISSING] 019e6252-572#12 -> 019e6252-572e-7c62-a9ae-4b7341b06e3b.jsonl
+  [MISSING] 019e6252-572#15 -> 019e6252-572e-7c62-a9ae-4b7341b06e3b.jsonl
+  [MISSING] 019e64f6-797#27 -> 019e64f6-7970-7663-b3d4-6a782f92628f.jsonl
+  [MISSING] 019e8b3e-5b1#6 -> 019e8b3e-5b1f-7c23-82f5-c27c08733024.jsonl
+  [MISSING] 019e8db0-645#6 -> 019e8db0-6459-7731-b488-263d077d4b45.jsonl
+  [MISSING] 019e92f8-84a#3 -> 019e92f8-84a9-7fc0-bf0e-061072d47c47.jsonl
+  [MISSING] 019e92f8-84a#5 -> 019e92f8-84a9-7fc0-bf0e-061072d47c47.jsonl
+  [MISSING] 019ed0de-480#11 -> 019ed0de-4809-7d81-a570-c9c88fbddb60.jsonl
+  [MISSING] 019ed5fe-ec4#1 -> 019ed5fe-ec49-7a72-89fd-f38e323f5448.jsonl
+  [MISSING] 019ed5fe-ec4#5 -> 019ed5fe-ec49-7a72-89fd-f38e323f5448.jsonl
+  [MISSING] 019ed6ed-d8b#1 -> 019ed6ed-d8b6-7d40-b672-764045f61e13.jsonl
+  [MISSING] 019ed6ed-d8b#5 -> 019ed6ed-d8b6-7d40-b672-764045f61e13.jsonl
+  [MISSING] 019ef5f3-347#18 -> 019ef5f3-3472-7f70-82f7-6f0ce46691f4.jsonl
+  [MISSING] 019efa83-0f5#1 -> 019efa83-0f57-7de1-89af-c5ff79e3cbc9.jsonl
+  [MISSING] 019f4ad3-b8c#11 -> 019f4ad3-b8c0-7f22-82fa-1f72046bb6a5.jsonl
+  [MISSING] 019f4ad3-b8c#16 -> 019f4ad3-b8c0-7f22-82fa-1f72046bb6a5.jsonl
+  [MISSING] 019f4ad3-b8c#2 -> 019f4ad3-b8c0-7f22-82fa-1f72046bb6a5.jsonl
+  [MISSING] 019f4ad3-b8c#4 -> 019f4ad3-b8c0-7f22-82fa-1f72046bb6a5.jsonl
+  [MISSING] 019f6b7e-adc#0 -> 019f6b7e-adc9-74f1-a06b-e9cb9f472a1f.jsonl
+  [MISSING] 019f6c8e-221#5 -> 019f6c8e-221b-75e1-b4fa-e8444f033bd7.jsonl
+  [MISSING] 019f6c8e-221#7 -> 019f6c8e-221b-75e1-b4fa-e8444f033bd7.jsonl
+  [MISSING] 019f6f8a-ba4#0 -> 019f6f8a-ba48-7651-9bba-1958423ec471.jsonl
+  [MISSING] 019fca71-972#4 -> 019fca71-9721-7842-9380-62d870f724e3.jsonl
+  [MISSING] 01a05a08-697#10 -> 01a05a08-6971-7dd3-b0d2-f532cbb493ea.jsonl
+  [MISSING] 01a05a08-697#7 -> 01a05a08-6971-7dd3-b0d2-f532cbb493ea.jsonl
+  [MISSING] 01a06465-c2d#9 -> 01a06465-c2da-73f2-a18c-e3568bc720c2.jsonl
+  [MISSING] 02cd7433-eb5#0 -> 02cd7433-eb5f-468e-aab5-587d044f9709.jsonl
+  [MISSING] 1bd099b7-d30#0 -> 1bd099b7-d304-4249-816c-e90453415d15.jsonl
+  [MISSING] 25564163-98a#0 -> 25564163-98a3-4ff9-8bf8-f0b69920c8f6.jsonl
+  [MISSING] 329f898f-9d0#0 -> 329f898f-9d0b-4ef9-a3db-79953033b18d.jsonl
+  [MISSING] 83593aef-e71#0 -> 83593aef-e71f-4c4d-8ee0-d4a440ee904c.jsonl
+  [MISSING] 8dc8b5ae-233#0 -> 8dc8b5ae-2331-4f87-b004-22b121f4d6ce.jsonl
+  [MISSING] 93882979-a53#0 -> 93882979-a53e-42dc-a6b8-912ab2a56328.jsonl
+  [MISSING] af734be5-642#0 -> af734be5-6421-4df4-a91c-5ad790462491.jsonl
+  [MISSING] af734be5-642#1 -> af734be5-6421-4df4-a91c-5ad790462491.jsonl
+  [MISSING] af734be5-642#2 -> af734be5-6421-4df4-a91c-5ad790462491.jsonl
+  [MISSING] b6c6831e-6dc#0 -> b6c6831e-6dc6-4319-8fe2-73d92462e890.jsonl
+  [MISSING] da91824b-709#0 -> da91824b-7099-4e94-9a0c-813a82ea4bc8.jsonl
+  [MISSING] da91824b-709#1 -> da91824b-7099-4e94-9a0c-813a82ea4bc8.jsonl
+  [MISSING] ee7cc444-fd4#0 -> ee7cc444-fd43-466f-8306-480c9d44fbf1.jsonl
+Skipped entries (not scored): 6
+Scored entries with zero parsed tool_call events: 47
+  [NO TOOL CALLS] 019e4d52-5c5#28
+  [NO TOOL CALLS] 019e4d52-5c5#30
+  [NO TOOL CALLS] 019e4d52-5c5#53
+  [NO TOOL CALLS] 019e5cc3-130#10
+  [NO TOOL CALLS] 019e62d1-25a#4
+  [NO TOOL CALLS] 019e6628-27c#4
+  [NO TOOL CALLS] 019ef09e-162#0
+  [NO TOOL CALLS] 019ef09e-162#1
+  [NO TOOL CALLS] 019ef09e-162#19
+  [NO TOOL CALLS] 019ef09e-162#9
+  [NO TOOL CALLS] 019f5ce9-e6b#14
+  [NO TOOL CALLS] 019f5ce9-e6b#20
+  [NO TOOL CALLS] 019f9f44-d3c#1
+  [NO TOOL CALLS] 019f9f44-d3c#139
+  [NO TOOL CALLS] 019f9f44-d3c#14
+  [NO TOOL CALLS] 019f9f44-d3c#141
+  [NO TOOL CALLS] 019f9f44-d3c#153
+  [NO TOOL CALLS] 019f9f44-d3c#20
+  [NO TOOL CALLS] 019f9f44-d3c#28
+  [NO TOOL CALLS] 019f9f44-d3c#98
+  [NO TOOL CALLS] 019fce20-291#12
+  [NO TOOL CALLS] 019fce20-291#18
+  [NO TOOL CALLS] 019fce20-291#20
+  [NO TOOL CALLS] 019fce20-291#21
+  [NO TOOL CALLS] 019fce20-291#22
+  [NO TOOL CALLS] 01a0259a-31a#126
+  [NO TOOL CALLS] 01a0259a-31a#13
+  [NO TOOL CALLS] 01a0259a-31a#15
+  [NO TOOL CALLS] 01a0259a-31a#3
+  [NO TOOL CALLS] 01a0259a-31a#31
+  [NO TOOL CALLS] 01a0259a-31a#34
+  [NO TOOL CALLS] 01a0259a-31a#43
+  [NO TOOL CALLS] 01a0259a-31a#75
+  [NO TOOL CALLS] 01a0259a-31a#86
+  [NO TOOL CALLS] 01a0259a-31a#90
+  [NO TOOL CALLS] 01a0259a-31a#96
+  [NO TOOL CALLS] 01bdfe47-aa1#0
+  [NO TOOL CALLS] 4a68979d-e1c#0
+  [NO TOOL CALLS] 505192f5-203#1
+  [NO TOOL CALLS] 64ad5f4e-78c#0
+  [NO TOOL CALLS] 6cfc6d2b-e6a#2
+  [NO TOOL CALLS] 71356d24-29a#1
+  [NO TOOL CALLS] 71356d24-29a#3
+  [NO TOOL CALLS] 8267f28c-a64#1
+  [NO TOOL CALLS] 8ae64815-e64#0
+  [NO TOOL CALLS] 8ae64815-e64#3
+  [NO TOOL CALLS] d5598bd2-ce8#0
+EXIT_CODE=0
