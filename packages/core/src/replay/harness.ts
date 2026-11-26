@@ -40,10 +40,45 @@ export interface ReplaySubsetMetrics {
   causeAccuracy: number;
 }
 
+export interface ReplayMissingEntry {
+  id: string;
+  file: string;
+}
+
+export interface ReplaySkippedEntry {
+  id: string;
+  reason: string;
+}
+
 export interface ReplayReport extends ReplaySubsetMetrics {
   realMetrics: ReplaySubsetMetrics;
   syntheticMetrics: ReplaySubsetMetrics;
   results: ReplaySessionResult[];
+  /** Entries whose session file does not exist. They are not scored. */
+  missing: ReplayMissingEntry[];
+  /** Entries deliberately not scored (e.g. UNSURE/DISAGREE windows). */
+  skipped: ReplaySkippedEntry[];
+  /** Scored entries in which the parser found zero tool_call events. */
+  noToolCallEntries: string[];
+}
+
+export interface ReplayOptions {
+  /** Directory holding session files for window-format label files. Defaults to <labelsDir>/spotcheck-sessions. */
+  sessionsDir?: string;
+}
+
+interface WindowLabelEntry {
+  id: string;
+  session_id: string;
+  file: string;
+  start_line: number;
+  end_line: number;
+  label: string;
+  expectedCause?: CauseId | null;
+}
+
+interface WindowLabelFile {
+  windows: WindowLabelEntry[];
 }
 
 function computeMetrics(results: ReplaySessionResult[]): ReplaySubsetMetrics {
@@ -86,50 +121,127 @@ function computeMetrics(results: ReplaySessionResult[]): ReplaySubsetMetrics {
   };
 }
 
+function firstDiagnosisFor(
+  events: ReturnType<typeof parseSessionContent>['events'],
+  thresholds: Partial<DetectorThresholds>
+): ReturnType<typeof diagnoseSession> {
+  const maxTurn = events.reduce((m, e) => Math.max(m, e.turnIndex), 0);
+  for (let t = 1; t <= maxTurn; t += 1) {
+    const prefix = events.filter((e) => e.turnIndex <= t);
+    const detections = runDetectors(prefix, thresholds);
+    if (detections.length > 0) {
+      const diagnosis = diagnoseSession(prefix, detections, thresholds);
+      if (diagnosis) return diagnosis;
+    }
+  }
+  return null as ReturnType<typeof diagnoseSession>;
+}
+
+function classify(label: 'stuck' | 'healthy', predicted: 'stuck' | 'healthy'): ReplaySessionResult['outcome'] {
+  if (label === 'stuck') return predicted === 'stuck' ? 'TP' : 'FN';
+  return predicted === 'stuck' ? 'FP' : 'TN';
+}
+
+function buildReport(
+  results: ReplaySessionResult[],
+  missing: ReplayMissingEntry[],
+  skipped: ReplaySkippedEntry[],
+  noToolCallEntries: string[]
+): ReplayReport {
+  return {
+    ...computeMetrics(results),
+    realMetrics: computeMetrics(results.filter((r) => r.origin === 'real')),
+    syntheticMetrics: computeMetrics(results.filter((r) => r.origin === 'synthetic')),
+    results,
+    missing,
+    skipped,
+    noToolCallEntries,
+  };
+}
+
+function runWindowLabels(
+  labels: WindowLabelFile,
+  baseDir: string,
+  thresholds: Partial<DetectorThresholds>,
+  options: ReplayOptions
+): ReplayReport {
+  const sessionsDir = path.resolve(baseDir, options.sessionsDir ?? 'spotcheck-sessions');
+  const results: ReplaySessionResult[] = [];
+  const missing: ReplayMissingEntry[] = [];
+  const skipped: ReplaySkippedEntry[] = [];
+  const noToolCallEntries: string[] = [];
+
+  for (const w of labels.windows) {
+    if (w.label !== 'STUCK' && w.label !== 'HEALTHY') {
+      skipped.push({ id: w.id, reason: `label ${w.label} is excluded from scoring` });
+      continue;
+    }
+    const sessionPath = path.join(sessionsDir, w.file);
+    if (!fs.existsSync(sessionPath)) {
+      missing.push({ id: w.id, file: w.file });
+      continue;
+    }
+    const offsetPath = sessionPath.replace(/\.jsonl$/, '.offset.txt');
+    const offset = fs.existsSync(offsetPath) ? Number(fs.readFileSync(offsetPath, 'utf8').trim()) : 1;
+    const lines = fs.readFileSync(sessionPath, 'utf8').split('\n');
+    const from = Math.max(0, w.start_line - offset);
+    const to = Math.min(lines.length, w.end_line - offset + 1);
+    const { events } = parseSessionContent(lines.slice(from, to).join('\n'), sessionPath);
+    if (!events.some((e) => e.kind === 'tool_call')) noToolCallEntries.push(w.id);
+
+    const diagnosis = firstDiagnosisFor(events, thresholds);
+    const label = w.label === 'STUCK' ? 'stuck' : 'healthy';
+    const predicted: 'stuck' | 'healthy' = diagnosis ? 'stuck' : 'healthy';
+    results.push({
+      id: w.id,
+      file: w.file,
+      origin: 'real',
+      label,
+      predicted,
+      detectedCause: diagnosis?.cause,
+      expectedCause: w.expectedCause ?? undefined,
+      confidence: diagnosis?.confidence,
+      outcome: classify(label, predicted),
+    });
+  }
+  return buildReport(results, missing, skipped, noToolCallEntries);
+}
+
 /**
  * Runs detectors over saved sessions using shipped thresholds (never 0)
- * and reports real and synthetic metrics separately.
+ * and reports real and synthetic metrics separately. Accepts either an array
+ * of session entries or the window-label object used by eval/swe-chat/labels.json.
+ * Entries whose session file is absent are reported in `missing`, not scored.
  */
 export function runReplayHarness(
   labelsFilePath: string,
-  customThresholds: Partial<DetectorThresholds> = {}
+  customThresholds: Partial<DetectorThresholds> = {},
+  options: ReplayOptions = {}
 ): ReplayReport {
   const absLabelsPath = path.resolve(labelsFilePath);
   const baseDir = path.dirname(absLabelsPath);
-  const raw = fs.readFileSync(absLabelsPath, 'utf8');
-  const entries = JSON.parse(raw) as ReplayLabelEntry[];
+  const parsed = JSON.parse(fs.readFileSync(absLabelsPath, 'utf8')) as ReplayLabelEntry[] | WindowLabelFile;
+
+  if (!Array.isArray(parsed)) {
+    if (Array.isArray(parsed?.windows)) return runWindowLabels(parsed, baseDir, customThresholds, options);
+    throw new Error(`Unrecognised labels format in ${absLabelsPath}: expected an array or an object with "windows".`);
+  }
 
   const results: ReplaySessionResult[] = [];
+  const missing: ReplayMissingEntry[] = [];
+  const noToolCallEntries: string[] = [];
 
-  for (const entry of entries) {
+  for (const entry of parsed) {
     const sessionPath = path.resolve(baseDir, entry.file);
-    const content = fs.readFileSync(sessionPath, 'utf8');
-    const { events } = parseSessionContent(content, sessionPath);
-
-    const maxTurn = events.reduce((m, e) => Math.max(m, e.turnIndex), 0);
-    let firstDiagnosis = null as ReturnType<typeof diagnoseSession>;
-
-    for (let t = 1; t <= maxTurn; t += 1) {
-      const prefix = events.filter((e) => e.turnIndex <= t);
-      const detections = runDetectors(prefix, customThresholds);
-      if (detections.length > 0) {
-        firstDiagnosis = diagnoseSession(prefix, detections, customThresholds);
-        if (firstDiagnosis) break;
-      }
+    if (!fs.existsSync(sessionPath)) {
+      missing.push({ id: entry.id, file: entry.file });
+      continue;
     }
+    const { events } = parseSessionContent(fs.readFileSync(sessionPath, 'utf8'), sessionPath);
+    if (!events.some((e) => e.kind === 'tool_call')) noToolCallEntries.push(entry.id);
 
+    const firstDiagnosis = firstDiagnosisFor(events, customThresholds);
     const predicted: 'stuck' | 'healthy' = firstDiagnosis ? 'stuck' : 'healthy';
-    let outcome: 'TP' | 'FP' | 'TN' | 'FN';
-    if (entry.label === 'stuck' && predicted === 'stuck') {
-      outcome = 'TP';
-    } else if (entry.label === 'healthy' && predicted === 'stuck') {
-      outcome = 'FP';
-    } else if (entry.label === 'healthy' && predicted === 'healthy') {
-      outcome = 'TN';
-    } else {
-      outcome = 'FN';
-    }
-
     results.push({
       id: entry.id,
       file: entry.file,
@@ -139,18 +251,8 @@ export function runReplayHarness(
       detectedCause: firstDiagnosis?.cause,
       expectedCause: entry.expectedCause,
       confidence: firstDiagnosis?.confidence,
-      outcome,
+      outcome: classify(entry.label, predicted),
     });
   }
-
-  const overall = computeMetrics(results);
-  const realMetrics = computeMetrics(results.filter((r) => r.origin === 'real'));
-  const syntheticMetrics = computeMetrics(results.filter((r) => r.origin === 'synthetic'));
-
-  return {
-    ...overall,
-    realMetrics,
-    syntheticMetrics,
-    results,
-  };
+  return buildReport(results, missing, [], noToolCallEntries);
 }
