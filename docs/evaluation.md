@@ -10,7 +10,7 @@ Source: SALT-NLP/SWE-chat (ODC-BY 1.0), https://huggingface.co/datasets/SALT-NLP
 - 100 windows hand-labelled (seeded sample) over 57 sessions: 91 HEALTHY, 3 STUCK, 3 UNSURE, 3 DISAGREE. With 3 STUCK, a catch rate is not measurable.
 - 40 of 170 R1b-suspect windows hand-labelled: 0 STUCK, 2 UNSURE, 38 HEALTHY.
 - Labels are frozen at tag `labels-frozen`.
-- Replay of `eval/swe-chat/labels.json` with shipped thresholds (`replay-shipped-2026-11-26.txt`): 47 windows could be scored and all 47 had zero parsed tool calls, so the detectors had no input. The resulting 0/3 catch and 0/44 false-positive figures are invalid and must not be cited. 94 windows in total were missing a session file at the time of that run and were listed, not scored.
+- Replay of `eval/swe-chat/labels.json` with shipped thresholds (`replay-shipped-2026-11-26.txt`): 47 windows could be scored and all 47 had zero parsed tool calls, so the detectors had no input. The resulting 0/3 catch and 0/44 false-positive figures are invalid and must not be cited. In that run 47 windows had no session file and 6 were skipped (UNSURE/DISAGREE); both groups are listed in the output, not scored. Running replay in a fresh checkout now reports more missing windows, because the extracted `spotcheck-sessions/` folder was removed from the repo (only the zip is kept).
 - Full history: `docs/learn.md`.
 
 ## Known defects: status check
