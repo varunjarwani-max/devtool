@@ -62,3 +62,9 @@
 - The frozen `labels.json` is a window-label object, while the replay harness expects an array; no conversion or workaround was applied.
 - 100 labelled windows span 57 sessions; only 22 corresponding files are present in `spotcheck-sessions/` (35 missing). No detections or metrics were produced; no detector thresholds changed.
 - Raw stdout/stderr and exit code: `eval/swe-chat/unstick-shipped-replay-2026-11-25.txt`.
+
+## 2026-11-26 — Direct raw-session integrity check
+- Downloaded the two requested JSONL transcripts directly from SALT-NLP/SWE-chat using HF_TOKEN for authorization; token was not printed, saved, or logged. No repository scripts were used.
+- Overall: RAW IS INTACT (`[[REDACTED]]` occurrences: 0 in both files).
+- Codex `019e62d1-25a9-7283-8cf9-61de47bbab25`: 2,097 lines; `function_call` 874; `exec_command` 220; first-five-line `type` and `timestamp` keys intact: yes.
+- Claude `01bdfe47-aa15-42ed-bb6a-71aedb7e8063`: 1,700 lines; `Bash` 242; `tool_use` 1,663; first-five-line `type` and `timestamp` keys intact: no.
