@@ -260,7 +260,8 @@ async function handleWatch(args: string[]): Promise<number> {
       const llmPayload = prepareLlmDiagnosisPayload(existing, detections, llmConfig);
       console.log('\n--- Redacted Excerpt for Optional LLM Diagnosis ---');
       console.log(llmPayload.excerpt);
-      const ok = await promptYesNo(`Send ${llmPayload.byteLength} bytes to ${llmPayload.provider} (${llmPayload.model})?`);
+      if (!llmPayload.model) console.error('LLM diagnosis skipped: no model set. Set AI_GATEWAY_MODEL (provider/model). Nothing was sent.');
+      const ok = !!llmPayload.model && await promptYesNo(`Send ${llmPayload.byteLength} bytes to ${llmPayload.provider} (${llmPayload.model})?`);
       if (ok) {
         try {
           const llmText = await runOptionalLlmDiagnosis(llmPayload, llmConfig, true);
