@@ -13,6 +13,7 @@ import {
   redactSecrets,
   runDetectors,
   runOptionalLlmDiagnosis,
+  runReplayHarness,
   SavingsTracker,
   SessionWatcher,
 } from '../src/index.js';
@@ -244,12 +245,12 @@ describe('Detectors, Diagnosis, Fixes & Safety', () => {
     );
   });
 
-  it('uses the Hugging Face token and router for confirmed optional diagnoses', async () => {
-    const previousToken = process.env.HUGGINGFACE_ACCESS_TOKEN;
-    const previousModel = process.env.HUGGINGFACE_MODEL;
+  it('uses the AI Gateway key and base URL for confirmed optional diagnoses', async () => {
+    const previousKey = process.env.AI_GATEWAY_API_KEY;
+    const previousModel = process.env.AI_GATEWAY_MODEL;
     const previousFetch = globalThis.fetch;
-    process.env.HUGGINGFACE_ACCESS_TOKEN = 'hf_test_token';
-    process.env.HUGGINGFACE_MODEL = 'test/model:fastest';
+    process.env.AI_GATEWAY_API_KEY = 'gw_test_key';
+    process.env.AI_GATEWAY_MODEL = 'test/model';
     let requestUrl = '';
     let requestAuthorization = '';
     let requestModel = '';
@@ -264,18 +265,66 @@ describe('Detectors, Diagnosis, Fixes & Safety', () => {
     try {
       const config = { ...DEFAULT_LLM_CONFIG, enabled: true };
       const payload = prepareLlmDiagnosisPayload([], [], config);
-      assert.equal(config.provider, 'huggingface');
-      assert.equal(payload.model, 'test/model:fastest');
+      assert.equal(config.provider, 'vercel-ai-gateway');
+      assert.equal(payload.model, 'test/model');
       assert.equal(await runOptionalLlmDiagnosis(payload, config, true), 'Diagnosis');
-      assert.equal(requestUrl, 'https://router.huggingface.co/v1/chat/completions');
-      assert.equal(requestAuthorization, 'Bearer hf_test_token');
-      assert.equal(requestModel, 'test/model:fastest');
+      assert.equal(requestUrl, 'https://ai-gateway.vercel.sh/v1/chat/completions');
+      assert.equal(requestAuthorization, 'Bearer gw_test_key');
+      assert.equal(requestModel, 'test/model');
+
+      delete process.env.AI_GATEWAY_MODEL;
+      const noModel = prepareLlmDiagnosisPayload([], [], config);
+      await assert.rejects(runOptionalLlmDiagnosis(noModel, config, true), /Missing model/);
     } finally {
       globalThis.fetch = previousFetch;
-      if (previousToken === undefined) delete process.env.HUGGINGFACE_ACCESS_TOKEN;
-      else process.env.HUGGINGFACE_ACCESS_TOKEN = previousToken;
-      if (previousModel === undefined) delete process.env.HUGGINGFACE_MODEL;
-      else process.env.HUGGINGFACE_MODEL = previousModel;
+      if (previousKey === undefined) delete process.env.AI_GATEWAY_API_KEY;
+      else process.env.AI_GATEWAY_API_KEY = previousKey;
+      if (previousModel === undefined) delete process.env.AI_GATEWAY_MODEL;
+      else process.env.AI_GATEWAY_MODEL = previousModel;
+    }
+  });
+
+  it('replays window-format labels, reporting missing and skipped entries', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unstick-windows-'));
+    try {
+      let evalDir = path.dirname(new URL(import.meta.url).pathname);
+      while (!fs.existsSync(path.join(evalDir, 'eval', 'fixtures11'))) evalDir = path.dirname(evalDir);
+      evalDir = path.join(evalDir, 'eval');
+      const stuck = fs.readFileSync(path.join(evalDir, 'sessions', 'syn_claude_pager_stuck.jsonl'), 'utf8');
+      const healthy = fs.readFileSync(path.join(evalDir, 'fixtures11', '04_healthy_readonly_25_reads.jsonl'), 'utf8');
+      const sessions = path.join(dir, 'spotcheck-sessions');
+      fs.mkdirSync(sessions);
+      fs.writeFileSync(path.join(sessions, 'stuck.jsonl'), stuck);
+      fs.writeFileSync(path.join(sessions, 'healthy.jsonl'), healthy);
+      const win = (id: string, file: string, text: string, label: string) => ({
+        id,
+        session_id: id,
+        file,
+        start_line: 1,
+        end_line: text.split('\n').length,
+        label,
+        expectedCause: null,
+      });
+      fs.writeFileSync(
+        path.join(dir, 'labels.json'),
+        JSON.stringify({
+          windows: [
+            win('w-stuck', 'stuck.jsonl', stuck, 'STUCK'),
+            win('w-healthy', 'healthy.jsonl', healthy, 'HEALTHY'),
+            win('w-missing', 'absent.jsonl', stuck, 'HEALTHY'),
+            win('w-unsure', 'stuck.jsonl', stuck, 'UNSURE'),
+          ],
+        })
+      );
+      const report = runReplayHarness(path.join(dir, 'labels.json'));
+      assert.deepEqual(report.results.map((r) => r.id).sort(), ['w-healthy', 'w-stuck']);
+      assert.deepEqual(report.missing.map((m) => m.id), ['w-missing']);
+      assert.deepEqual(report.skipped.map((m) => m.id), ['w-unsure']);
+      assert.deepEqual(report.noToolCallEntries, []);
+      assert.equal(report.results.find((r) => r.id === 'w-stuck')?.outcome, 'TP');
+      assert.equal(report.results.find((r) => r.id === 'w-healthy')?.outcome, 'TN');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
     }
   });
 

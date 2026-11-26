@@ -3,21 +3,23 @@ import { redactSecrets } from '../redact.js';
 
 export interface LlmDiagnosisConfig {
   enabled: boolean; // OFF by default
-  provider: 'huggingface' | 'anthropic' | 'openai';
+  provider: 'vercel-ai-gateway' | 'anthropic' | 'openai';
   apiKey?: string;
   model?: string;
 }
 
 export interface RedactedLlmPayload {
-  provider: 'huggingface' | 'anthropic' | 'openai';
+  provider: 'vercel-ai-gateway' | 'anthropic' | 'openai';
   model: string;
   excerpt: string;
   byteLength: number;
 }
 
+export const AI_GATEWAY_BASE_URL = 'https://ai-gateway.vercel.sh/v1';
+
 export const DEFAULT_LLM_CONFIG: LlmDiagnosisConfig = {
   enabled: false,
-  provider: 'huggingface',
+  provider: 'vercel-ai-gateway',
 };
 
 /**
@@ -55,8 +57,8 @@ export function prepareLlmDiagnosisPayload(
 ): RedactedLlmPayload {
   const model =
     config.model ??
-    (config.provider === 'huggingface'
-      ? process.env.HUGGINGFACE_MODEL ?? 'meta-llama/Meta-Llama-3-8B-Instruct:fastest'
+    (config.provider === 'vercel-ai-gateway'
+      ? process.env.AI_GATEWAY_MODEL ?? ''
       : config.provider === 'anthropic'
         ? 'claude-3-5-haiku-latest'
         : 'gpt-4o-mini');
@@ -86,8 +88,8 @@ export async function runOptionalLlmDiagnosis(
     throw new Error('LLM diagnosis requires explicit user confirmation after reviewing the redacted excerpt.');
   }
   const apiKey = config.apiKey ?? (
-    config.provider === 'huggingface'
-      ? process.env.HUGGINGFACE_ACCESS_TOKEN
+    config.provider === 'vercel-ai-gateway'
+      ? process.env.AI_GATEWAY_API_KEY
       : config.provider === 'anthropic'
         ? process.env.ANTHROPIC_API_KEY
         : process.env.OPENAI_API_KEY
@@ -95,12 +97,15 @@ export async function runOptionalLlmDiagnosis(
   if (!apiKey) {
     throw new Error(`Missing API key for ${config.provider}. Provide your own key via env or config.`);
   }
+  if (!payload.model) {
+    throw new Error('Missing model. Set AI_GATEWAY_MODEL (format "provider/model", see the AI Gateway model list) or pass config.model.');
+  }
 
   const systemPrompt =
     'You are diagnosing why a coding agent is stuck based on redacted session excerpts. Give a concise 2-sentence root cause and 1 concrete fix.';
 
-  if (config.provider === 'huggingface') {
-    const res = await fetch('https://router.huggingface.co/v1/chat/completions', {
+  if (config.provider === 'vercel-ai-gateway') {
+    const res = await fetch(`${AI_GATEWAY_BASE_URL}/chat/completions`, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
@@ -116,7 +121,7 @@ export async function runOptionalLlmDiagnosis(
       }),
     });
     if (!res.ok) {
-      throw new Error(`Hugging Face Inference API error: ${res.status} ${res.statusText}`);
+      throw new Error(`Vercel AI Gateway error: ${res.status} ${res.statusText}`);
     }
     const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
     return data.choices?.[0]?.message?.content ?? 'No diagnosis returned.';

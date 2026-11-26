@@ -28,7 +28,7 @@ function printHelp(): void {
 Usage:
   unstick watch [--path <dirOrFile>] [--min-confidence 0.72] [--poll 1500] [--llm]
   unstick check <session.jsonl> [--cwd <dir>] [--min-confidence 0.72] [--yes]
-  unstick replay <labels.json> [--min-confidence 0.72]
+  unstick replay <labels.json> [--min-confidence 0.72] [--sessions-dir <dir>]
   unstick savings
 `);
 }
@@ -167,7 +167,10 @@ function handleReplay(args: string[]): number {
   const minConfIdx = args.indexOf('--min-confidence');
   const minConfidence = minConfIdx >= 0 && args[minConfIdx + 1] ? Number(args[minConfIdx + 1]) : undefined;
 
-  const report = runReplayHarness(labelsFile, minConfidence !== undefined ? { minConfidence } : {});
+  const sdIdx = args.indexOf('--sessions-dir');
+  const sessionsDir = sdIdx >= 0 ? args[sdIdx + 1] : undefined;
+
+  const report = runReplayHarness(labelsFile, minConfidence !== undefined ? { minConfidence } : {}, { sessionsDir });
   console.log('\n=== Unstick Replay Evaluation ===');
   formatSubset('Real     ', report.realMetrics);
   formatSubset('Synthetic', report.syntheticMetrics);
@@ -180,6 +183,11 @@ function handleReplay(args: string[]): number {
         (r.confidence ? ` conf=${r.confidence.toFixed(2)}` : '')
     );
   }
+  console.log(`\nMissing session files (not scored): ${report.missing.length}`);
+  for (const m of report.missing) console.log(`  [MISSING] ${m.id} -> ${m.file}`);
+  console.log(`Skipped entries (not scored): ${report.skipped.length}`);
+  console.log(`Scored entries with zero parsed tool_call events: ${report.noToolCallEntries.length}`);
+  for (const id of report.noToolCallEntries) console.log(`  [NO TOOL CALLS] ${id}`);
   return 0;
 }
 
@@ -252,7 +260,8 @@ async function handleWatch(args: string[]): Promise<number> {
       const llmPayload = prepareLlmDiagnosisPayload(existing, detections, llmConfig);
       console.log('\n--- Redacted Excerpt for Optional LLM Diagnosis ---');
       console.log(llmPayload.excerpt);
-      const ok = await promptYesNo(`Send ${llmPayload.byteLength} bytes to ${llmPayload.provider} (${llmPayload.model})?`);
+      if (!llmPayload.model) console.error('LLM diagnosis skipped: no model set. Set AI_GATEWAY_MODEL (provider/model). Nothing was sent.');
+      const ok = !!llmPayload.model && await promptYesNo(`Send ${llmPayload.byteLength} bytes to ${llmPayload.provider} (${llmPayload.model})?`);
       if (ok) {
         try {
           const llmText = await runOptionalLlmDiagnosis(llmPayload, llmConfig, true);
