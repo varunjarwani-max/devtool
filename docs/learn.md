@@ -1,20 +1,17 @@
 # Learn
 
-## Current workspace
-- Repository: `varunjarwani-max/devtool`
-- Active branch: `v0/swe-chat-eval` (not `main`)
-- Keep all upcoming edits on this branch unless instructed otherwise.
+## Repository
+- `varunjarwani-max/devtool`. Layout was flattened in the `restructure` work (2026-11-26); older entries below that say `eval/...` now mean `eval/...`.
+- Frozen label commit: tag `labels-frozen` (`42f5d04`).
 
 ## Project summary
 - **Unstick** is a local-first tool for detecting and diagnosing coding-agent sessions that appear stuck or wasteful.
 - The repository includes a core package for parsing, detection, diagnosis, redaction, fixes, and replay evaluation; a CLI package; and a VS Code extension.
 - Proposed file changes require explicit user approval. Optional LLM diagnosis is off by default and uses redacted excerpts.
-- Current project details, setup, evaluation results, and known limits are documented in `README.md` and `unstick/README.md`.
+- Current project details, setup, evaluation results, and known limits are documented in `README.md` and `docs/`.
 
-## Work completed in this chat
-- Confirmed the workspace checkout is on `v0/swe-chat-eval`, tracking `origin/v0/swe-chat-eval`.
-- Added this file as a running project/work summary. Update it after completed work and when nearing the end of the available work budget, as requested.
-- Initial setup made no application code changes.
+## Notes
+- This file is a running work log. Update it after completed work.
 
 ## 2026-11-25 — SWE-chat sample preparation
 - `sample.py` output: random=372, targeted=90, downloaded=462; Claude 200/0 missing, Codex 170/0, Gemini 92/0.
@@ -38,7 +35,7 @@
 - Candidates are mostly CI/subagent polling; real loops were rare (3 of 100), so expect a small STUCK set.
 
 ## 2026-11-25 — Hand labels for R1b-suspect windows (Unstick not run, no Unstick output read)
-- Sampled 40 of the 170 `r1b_rule_suspect_not_labelled` windows (`random.Random(20261124)` shuffle of sorted ids; 26 sessions). Read redacted sessions with Chunk ID, wall time, and timestamps stripped before judging "outputs change". Labels and quoted evidence: `unstick/eval/swe-chat/r1b_labels.json`.
+- Sampled 40 of the 170 `r1b_rule_suspect_not_labelled` windows (`random.Random(20261124)` shuffle of sorted ids; 26 sessions). Read redacted sessions with Chunk ID, wall time, and timestamps stripped before judging "outputs change". Labels and quoted evidence: `eval/swe-chat/r1b_labels.json`.
 - Result: **0 STUCK, 2 UNSURE, 38 HEALTHY.** The R1b rule's HEALTHY call was right for 38/40.
 - Most windows are CI or cargo-mutants polling that finishes (e.g. 58 empty polls, then `124 mutants tested in 61m`), plus `git status` repeats between other work.
 - UNSURE: `019e6062-df8#3` (about 5 min silent `npm run build`, then a different command) and `019e5d7f-a55#15` (47 empty mutants polls, file count 105 to 131, then Ctrl-C and `kill`).
