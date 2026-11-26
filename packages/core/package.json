@@ -1,15 +1,17 @@
 {
-  "name": "@unstick/cli",
+  "name": "@unstick/core",
   "version": "0.1.0",
   "type": "module",
   "engines": {
     "node": ">=18.0.0"
   },
-  "bin": {
-    "unstick": "./dist/src/index.js"
-  },
-  "dependencies": {
-    "@unstick/core": "0.1.0"
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/src/index.js",
+      "types": "./dist/src/index.d.ts"
+    }
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -19,6 +21,6 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/varunjarwani-max/devtool.git",
-    "directory": "unstick/packages/cli"
+    "directory": "packages/core"
   }
 }

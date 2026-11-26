@@ -1,6 +1,6 @@
 # Unstick
 
-**Unstick** is a local-first tool that watches coding-agent session logs (Claude Code, Codex, and planned Antigravity support), detects when an agent is stuck or wasting tokens, diagnoses the likely root cause with concrete evidence, and proposes fixes with a unified diff preview that **never apply without explicit user approval**.
+**Unstick** is a local-first tool that watches coding-agent session logs (Claude Code, Codex, and Antigravity `transcript.jsonl`), detects when an agent is stuck or wasting tokens, diagnoses the likely root cause with concrete evidence, and proposes fixes with a unified diff preview that **never apply without explicit user approval**.
 
 ## Key Properties
 
@@ -46,8 +46,12 @@ node packages/cli/dist/src/index.js savings
 
 ## Known Limits & Pending Work
 
-- **Antigravity parser (Step 0)**: Not implemented yet — waiting on a real Antigravity session log sample (never guessed).
+- **Antigravity parser**: Implemented (`packages/core/src/parsers/antigravity.ts`, handles USER_INPUT, PLANNER_RESPONSE, GENERIC, ERROR_MESSAGE) and covered by a unit test. Not yet validated against a fresh set of real Antigravity logs.
 - **Codex token-counting fix (Defect 8)**: Waiting on a real Codex rollout `.jsonl` sample to verify cumulative `total_token_usage` vs per-turn usage.
 - **Real-session false-positive rate**: Pending ~20 real labelled sessions (`stuck` / `fine`).
-- **VS Code Extension (`packages/vscode`)**: Compiles cleanly and includes a `package` script (`vsce package --no-dependencies`), but has not been launched in a live VS Code / Antigravity host or packaged via `vsce` in this offline/headless environment.
-- **Optional LLM tier**: Implemented with explicit confirmation and secret redaction, OFF by default, and not tested against live Anthropic/OpenAI endpoints.
+- **VS Code Extension (`packages/vscode`)**: Bundled with esbuild into a single CommonJS file (`dist/extension.js`) with `@unstick/core` inlined and only `vscode` external. `npm run package --workspace=packages/vscode` produces a self-contained `.vsix`, which was unpacked into an empty directory and activated with a stubbed `vscode` module (all 4 commands registered). It has not been launched in a live VS Code or Antigravity host.
+
+## License
+
+MIT, see `LICENSE`. The evaluation in `eval/swe-chat/` uses the SALT-NLP/SWE-chat dataset (ODC-BY 1.0). Credit: SALT-NLP, "SWE-chat", https://huggingface.co/datasets/SALT-NLP/SWE-chat.
+- **Optional LLM tier**: Defaults to Hugging Face Inference Providers using `HUGGINGFACE_ACCESS_TOKEN` and the OpenAI-compatible router; set `HUGGINGFACE_MODEL` to override the default. It is OFF by default, requires confirmation after showing a redacted excerpt, and sends requests directly to Hugging Face (not Vercel AI Gateway). Usage may incur Hugging Face or its selected inference provider's charges. Anthropic and OpenAI direct API options remain available.

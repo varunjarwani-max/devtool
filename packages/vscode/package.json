@@ -65,6 +65,6 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/varunjarwani-max/devtool.git",
-    "directory": "unstick/packages/vscode"
+    "directory": "packages/vscode"
   }
 }
