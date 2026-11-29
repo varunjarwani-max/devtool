@@ -26,7 +26,7 @@ This is an early prototype. Here is what has and has not been checked.
 - Incremental watcher for Claude Code and Codex session logs, plus Antigravity `transcript.jsonl`.
 - Detectors: repeated identical tool calls, repeated errors, no file changes over many turns, error storms, context bloat, and wasteful subagent use.
 - A diagnosis step that names a likely cause and cites evidence from the log.
-- Fix proposals shown as a unified diff. A file is only changed after explicit approval, and a timestamped `.unstick.bak.*` backup is written first. The current settings fix merges `GIT_PAGER` and `PAGER` into `.claude/settings.json` and refuses to touch a file that is not strict JSON.
+- Approval-gated fix proposals: unified-diff file edits (merging `GIT_PAGER`/`PAGER` into strict-JSON `.claude/settings.json` or adding a 3-strike stop rule to `CLAUDE.md`/`AGENTS.md`), `/compact` suggestions, and deterministic copy-paste redirect messages (no LLM required). Files are only changed after explicit approval, with a timestamped `.unstick.bak.*` backup written first.
 - A replay harness for scoring the detectors against labelled sessions.
 - A local file of rough token and cost estimates (`~/.unstick/savings.jsonl`). These are estimates, not measurements.
 

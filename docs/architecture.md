@@ -14,7 +14,7 @@ Unstick is an npm workspace with three packages.
 2. **Watch** (`core/src/watcher.ts`): `SessionWatcher` tails log files incrementally.
 3. **Detect** (`core/src/detectors`): `repeatedToolCall`, `repeatedError`, `noFileChanges`, `errorStorm`, `contextBloat`, `wastefulSubagent`, combined by `runDetectors`. Thresholds live in `DetectorThresholds` (`types.ts`).
 4. **Diagnose** (`core/src/diagnosis`): maps detections to a cause with evidence. The optional LLM tier (`llmTier.ts`) is off by default and needs explicit confirmation after showing a redacted excerpt.
-5. **Fix** (`core/src/fixes`): builds a proposed change and a unified-diff preview. Nothing is applied without explicit user approval; a backup is made on apply.
+5. **Fix** (`core/src/fixes`): builds approval-gated proposals—unified-diff file edits (`.claude/settings.json` pager env vars, `CLAUDE.md`/`AGENTS.md` stop rules), `/compact` slash commands, and deterministic copy-paste redirect messages. Nothing is applied without explicit user approval; a backup is made on apply.
 6. **Track** (`core/src/tracker/savings.ts`): records estimated savings to `~/.unstick/savings.jsonl`.
 7. **Replay** (`core/src/replay/harness.ts`): runs the detectors and diagnosis over labelled sessions and reports TP/FP/TN/FN, split by real and synthetic origin.
 
